@@ -26,7 +26,7 @@ CREATE DATABASE IF NOT EXISTS agroboi
 
 Use uma conta com acesso a esse banco. Em desenvolvimento com `update`, ela precisa poder criar/alterar tabelas. A configuração do projeto não cria contas de banco nem inicia o serviço MariaDB.
 
-Se já houver dados em MySQL, selecionar MariaDB não os copia. Não execute scripts de criação ou migração sobre dados existentes sem planejar a alteração. A compatibilidade do script manual com o servidor real ainda faz parte da validação do banco; consulte [Banco](../banco/README.md).
+Se já houver dados em MySQL, selecionar MariaDB não os copia. Não execute scripts de criação ou migração sobre dados existentes sem planejar a alteração. O script manual foi testado em banco isolado no MariaDB 10.4.32; consulte [Banco](../banco/README.md).
 
 ### Banco local já existente (XAMPP)
 
@@ -187,4 +187,4 @@ A conexão e a estrutura básica do banco foram verificadas por consultas de lei
 - Criação e listagem de raça por `POST /api/racas` e `GET /api/racas`.
 - Sucesso no teste solicitado de cadastro de animal; não foram registrados IDs ou conteúdo das respostas nesta documentação.
 
-Essas confirmações demonstram autenticação e operações básicas no banco real; não substituem uma validação completa. Próxima etapa: testar pesagens, saúde, alimentação, reprodução, despesas e vendas, incluindo rollback e concorrência. A integração das telas com a API continua pendente. Nenhuma senha ou token é registrado aqui.
+Essas confirmações demonstraram autenticação e operações básicas no banco real. Em 30/11/2026, a validação foi complementada por testes de manejo, vendas, rollback e concorrência em banco isolado: [relatório e execução](VALIDACAO_MARIADB.md). A integração das telas com a API continua pendente. Nenhuma senha ou token real é registrado aqui.
