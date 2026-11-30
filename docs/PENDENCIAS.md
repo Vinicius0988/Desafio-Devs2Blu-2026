@@ -1,0 +1,78 @@
+# Lista de tarefas do AgroBoi
+
+Atualizada em 30/11/2026 com base no código local e nos testes manuais confirmados pelo responsável em 26/11/2026. A última execução automatizada registrada passou nos 61 testes; não foi repetida nesta revisão documental.
+
+## Concluído
+
+- [x] Entidades, repositories, DTOs e regras de negócio nos services.
+- [x] Controllers REST, mapeamento de DTOs e tratamento das exceções previstas.
+- [x] Login JWT e provisionamento inicial do administrador.
+- [x] Cadastro pela API desabilitado e operações da fazenda restritas a ADMINISTRADOR.
+- [x] Perfis MariaDB/MySQL e desenvolvimento/produção; credenciais externas, segredo JWT obrigatório e CORS explícito.
+- [x] Dashboard e relatórios implementados no backend.
+- [x] Guia de execução no IntelliJ e diagnóstico dos erros encontrados.
+- [x] Conexão local com MariaDB do XAMPP e conferência dos nomes das 12 tabelas e respectivas colunas.
+- [x] Inicialização, login, acesso autenticado, criação/listagem de raça e teste de cadastro de animal confirmados manualmente pelo usuário.
+
+## Ordem de execução
+
+### 1. Completar a validação do backend no banco real
+
+- [ ] Testar cadastro/consulta da fazenda, vínculos de raça e parentesco, alterações permitidas e rejeição de dados inválidos.
+- [ ] Testar pesagens, saúde, alimentação, reprodução e despesas.
+- [ ] Registrar venda e conferir itens, saída, situação do animal e valores financeiros.
+- [ ] Testar falha durante venda e verificar rollback, além de tentativas concorrentes de vender o mesmo animal, em banco separado de testes.
+- [ ] Conferir dashboard e relatórios com os registros criados.
+- [ ] Registrar resultados e eventuais diferenças do esquema/servidor real. A conferência de tabelas e colunas não comprova compatibilidade completa.
+
+Concluir quando os fluxos previstos funcionarem e as falhas não deixarem gravações parciais. Os testes com H2 já existentes não substituem essa etapa.
+
+### 2. Integrar a base do frontend
+
+- [ ] Implementar `api.js` com endereço configurável da API e chamadas HTTP.
+- [ ] Integrar login, envio automático do token e consulta da própria conta.
+- [ ] Tratar sessão expirada, logout e respostas 401/403.
+- [ ] Exibir erros da API e estados de carregamento nas telas.
+
+Concluir quando o navegador conseguir autenticar e consultar dados protegidos sem intervenção manual no token.
+
+### 3. Integrar as telas na ordem das dependências
+
+- [ ] Fazenda e raças.
+- [ ] Animais e seus relacionamentos.
+- [ ] Pesagens, saúde e alimentação.
+- [ ] Reprodução.
+- [ ] Despesas e vendas.
+- [ ] Dashboard e relatórios.
+
+Substituir os dados demonstrativos e o armazenamento local dos cadastros por dados da API. Preservar dados locais anteriores até definir como serão recadastrados. A interface atual usa HTML/CSS/JavaScript; esta lista não pressupõe migração para Angular.
+
+### 4. Validar o fluxo completo pelo navegador
+
+- [ ] Testar login, cadastro, manejo e venda pela interface.
+- [ ] Conferir persistência após recarregar a página e reiniciar o backend.
+- [ ] Conferir mensagens para dados inválidos, falta de permissão, token expirado e falha de conexão.
+- [ ] Conferir que a interface respeita exclusões e alterações bloqueadas pelos services.
+
+### 5. Preparar backup e restauração
+
+- [ ] Definir como gerar, armazenar e manter os backups.
+- [ ] Restaurar uma cópia em banco separado e conferir os registros.
+- [ ] Documentar o procedimento antes do uso operacional com dados reais.
+
+### 6. Complementos condicionados ao escopo da entrega
+
+- [ ] Estorno de vendas e correção de movimentações com consistência do histórico.
+- [ ] Correção segura de sexo/nascimento de animais, revalidando histórico e descendentes.
+
+Esses fluxos estão bloqueados atualmente. Se forem obrigatórios na entrega, implementá-los antes dos testes finais do navegador.
+
+## Versionamento
+
+Manter branches `Vhs0808/`, commits com a autoria configurada e testes adequados a cada mudança. Esta lista não faz push nem integração automática. Confirmar a publicação e integração dos commits documentais ao retomar o trabalho em outra branch.
+
+## Referências
+
+- [Estado geral e execução](../README.md).
+- [Guia IntelliJ](EXECUCAO_INTELLIJ.md).
+- [Regras de negócio](../banco/REGRAS_NEGOCIO.md).

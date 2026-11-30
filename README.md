@@ -90,12 +90,9 @@ Backend: entidades, repositories, services com regras, controllers, mapeador de 
 
 Frontend: animais, saúde e alimentação usam dados locais (`localStorage`); outras telas têm comportamento demonstrativo ou incompleto. `api.js` está vazio e o login apenas valida campos. A integração com o backend está pendente.
 
-Pendências conhecidas:
+A lista atualizada está em [Tarefas e pendências](docs/PENDENCIAS.md), com itens concluídos e a ordem de implementação.
 
-- Validar o esquema, os fluxos e a concorrência no MySQL/MariaDB real.
-- Integrar as telas e testar o fluxo completo pelo navegador.
-- Implementar estorno e correções históricas, se incluídos na entrega; atualmente são bloqueados.
-- Definir backup e restauração. Não há rotina de backup implementada na aplicação nem configuração de contêiner incluída.
+O próximo passo é completar os testes de manejo e vendas no MariaDB real. Inicialização, login, acesso autenticado, criação/listagem de raça e teste de cadastro de animal já foram confirmados pelo usuário. Depois seguem integração do frontend, testes pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
 
 ## Testes
 
