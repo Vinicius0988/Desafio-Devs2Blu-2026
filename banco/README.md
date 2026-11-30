@@ -37,7 +37,7 @@ O backend oferece perfis de banco `mariadb` (padrão) e `mysql`, combinados com 
 
 No perfil `dev`, com `DDL_AUTO=update`, o Hibernate gera/ajusta tabelas a partir das entidades. Isso não garante a reprodução de todos os detalhes do script: por exemplo, o `CHECK (id = 1)` é explícito no SQL, enquanto o serviço também impõe a fazenda única. Enums e valores padrão podem ter representações diferentes.
 
-Para usar o esquema manual, execute o script e configure `SPRING_PROFILES_ACTIVE=mariadb,dev` e `DDL_AUTO=validate` (ou `mariadb,prod`, que já usa `validate`). A validação real de compatibilidade ainda está pendente. Não há ferramenta de migrations configurada.
+Para usar o esquema manual, execute o script e configure `SPRING_PROFILES_ACTIVE=mariadb,dev` e `DDL_AUTO=validate` (ou `mariadb,prod`, que já usa `validate`). O SQL foi validado pelo Hibernate em um banco isolado no MariaDB 10.4.32; outras versões precisam de verificação própria. Não há ferramenta de migrations configurada.
 
 A conexão usa `DB_URL` e credenciais obrigatórias `DB_USER`/`DB_PASSWORD`. Não há senha fixa no repositório. Veja o [passo a passo no IntelliJ](../docs/EXECUCAO_INTELLIJ.md). A troca do driver não transfere dados entre servidores.
 
@@ -53,7 +53,7 @@ Alimentação sem `animal_id` refere-se ao rebanho inteiro. Despesa sem `animal_
 
 Em 26/11/2026, consultas de leitura confirmaram o banco `agroboi` no MariaDB 10.4.32 do XAMPP, com as 12 tabelas e nomes de colunas correspondentes ao script. Na consulta, todas estavam vazias; foram identificadas 12 chaves primárias, 13 chaves estrangeiras, 5 restrições de unicidade e 1 CHECK. O script declara MariaDB 10.6 ou superior como alvo; a verificação local em 10.4.32 não estabelece compatibilidade completa entre versões.
 
-O usuário confirmou a inicialização da aplicação após corrigir as variáveis no IntelliJ. Veja o [guia e os erros encontrados](../docs/EXECUCAO_INTELLIJ.md). Na mesma sessão, o usuário confirmou login, acesso autenticado, criação/listagem de raça e sucesso no teste solicitado de cadastro de animal pelo Swagger. Manejo, vendas, rollback e concorrência no servidor real ainda precisam ser testados. A suíte automatizada continua usando H2 e não executa este script.
+O usuário confirmou a inicialização da aplicação após corrigir as variáveis no IntelliJ. Veja o [guia e os erros encontrados](../docs/EXECUCAO_INTELLIJ.md). Na mesma sessão, o usuário confirmou login, acesso autenticado, criação/listagem de raça e sucesso no teste solicitado de cadastro de animal pelo Swagger. Em 30/11/2026, os fluxos de manejo, venda, rollback e concorrência passaram na suíte opcional com MariaDB real, em banco descartável criado a partir deste script. A suíte padrão continua com H2. Consulte o [relatório de validação](../docs/VALIDACAO_MARIADB.md).
 
 ## Regras implementadas no backend
 

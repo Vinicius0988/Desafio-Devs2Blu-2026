@@ -1,6 +1,6 @@
 # Lista de tarefas do AgroBoi
 
-Atualizada em 30/11/2026 com base no código local e nos testes manuais confirmados pelo responsável em 26/11/2026. A última execução automatizada registrada passou nos 61 testes; não foi repetida nesta revisão documental.
+Atualizada em 30/11/2026 com base no código local e nos testes manuais confirmados pelo responsável em 26/11/2026. A validação MariaDB desta etapa passou nos 5 testes de integração em banco isolado; veja o [relatório](VALIDACAO_MARIADB.md).
 
 ## Concluído
 
@@ -16,16 +16,16 @@ Atualizada em 30/11/2026 com base no código local e nos testes manuais confirma
 
 ## Ordem de execução
 
-### 1. Completar a validação do backend no banco real
+### 1. Validação do backend no banco real — concluída nos cenários previstos
 
-- [ ] Testar cadastro/consulta da fazenda, vínculos de raça e parentesco, alterações permitidas e rejeição de dados inválidos.
-- [ ] Testar pesagens, saúde, alimentação, reprodução e despesas.
-- [ ] Registrar venda e conferir itens, saída, situação do animal e valores financeiros.
-- [ ] Testar falha durante venda e verificar rollback, além de tentativas concorrentes de vender o mesmo animal, em banco separado de testes.
-- [ ] Conferir dashboard e relatórios com os registros criados.
-- [ ] Registrar resultados e eventuais diferenças do esquema/servidor real. A conferência de tabelas e colunas não comprova compatibilidade completa.
+- [x] Testar cadastro/consulta da fazenda, vínculos de raça e parentesco, alterações permitidas e rejeição de dados inválidos.
+- [x] Testar pesagens, saúde, alimentação, reprodução e despesas.
+- [x] Registrar venda e conferir itens, saída, situação do animal e valores financeiros.
+- [x] Testar falha durante venda e verificar rollback, além de tentativas concorrentes de vender o mesmo animal, em banco separado de testes.
+- [x] Conferir dashboard e relatórios com os registros criados.
+- [x] Registrar resultados e eventuais diferenças do esquema/servidor real. A conferência de tabelas e colunas não comprova compatibilidade completa.
 
-Concluir quando os fluxos previstos funcionarem e as falhas não deixarem gravações parciais. Os testes com H2 já existentes não substituem essa etapa.
+Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do Hibernate. A execução incluiu falha parcial de venda e duas tentativas concorrentes. O próximo passo é a etapa 2: integração da base do frontend.
 
 ### 2. Integrar a base do frontend
 

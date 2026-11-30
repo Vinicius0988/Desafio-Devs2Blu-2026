@@ -32,7 +32,7 @@ A combinação padrão é `mariadb,dev`. Use `mysql,dev` para desenvolvimento co
 | `DDL_AUTO` | Em `dev`, padrão `update`; em `prod`, não é utilizado, pois o esquema é apenas validado |
 | `PORT` | Porta HTTP; padrão `8080` |
 
-O banco `agroboi` deve existir. Desenvolvimento pode criar/ajustar tabelas; produção exige esquema previamente preparado. A troca de perfil não migra dados entre MySQL e MariaDB. O banco local existente e seus nomes de tabelas/colunas foram conferidos; os fluxos de gravação e a compatibilidade completa ainda precisam ser validados.
+O banco `agroboi` deve existir. Desenvolvimento pode criar/ajustar tabelas; produção exige esquema previamente preparado. A troca de perfil não migra dados entre MySQL e MariaDB. O banco local existente foi conferido. O SQL oficial e os fluxos previstos também foram testados em um banco isolado no MariaDB 10.4.32; isso não certifica outras versões ou MySQL.
 
 **Antes de executar pelo IntelliJ**, configure o JDK, Maven Wrapper e as variáveis da aplicação em **Run > Edit Configurations > Environment variables**. Siga o [guia completo do IntelliJ](docs/EXECUCAO_INTELLIJ.md), que inclui exemplo para copiar, configuração de senha vazia, primeiro acesso e correções dos erros de variáveis em Program arguments e de porta concatenada. Em 26/11/2026, o usuário confirmou que a aplicação iniciou após essas correções.
 
@@ -92,7 +92,7 @@ Frontend: animais, saúde e alimentação usam dados locais (`localStorage`); ou
 
 A lista atualizada está em [Tarefas e pendências](docs/PENDENCIAS.md), com itens concluídos e a ordem de implementação.
 
-O próximo passo é completar os testes de manejo e vendas no MariaDB real. Inicialização, login, acesso autenticado, criação/listagem de raça e teste de cadastro de animal já foram confirmados pelo usuário. Depois seguem integração do frontend, testes pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
+Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). O próximo passo é integrar a base do frontend, seguido das telas, testes pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
 
 ## Testes
 
@@ -113,3 +113,5 @@ node --test src/frontend/tests/contracts.test.cjs
 ```
 
 Esses testes verificam contratos e comportamento local; não fazem chamadas à API.
+
+A suíte opcional no MariaDB real tem execução separada: [Validação MariaDB](docs/VALIDACAO_MARIADB.md). Ela cria e remove um banco descartável, sem usar os dados da fazenda.
