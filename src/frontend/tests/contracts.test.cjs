@@ -18,7 +18,7 @@ assert.deepEqual(Object.keys(result).sort(),fields.sort());
 function pageContext(page) {
  const html = fs.readFileSync(`src/frontend/html/${page}.html`,'utf8');
  const elements = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1], {value:'',dataset:{},handlers:{},classList:{add(){},remove(){},toggle(){return false}},addEventListener(event,fn){this.handlers[event]=fn},setAttribute(){},focus(){},reset(){},scrollIntoView(){}}]));
- return {elements, context:vm.createContext({document:{getElementById:id=>elements[id] || null},localStorage:{getItem:()=>null,setItem(){}},Intl,Date,console})};
+ return {elements, context:vm.createContext({document:{getElementById:id=>elements[id] || null},localStorage:{getItem:()=>null,setItem(){}},window:{location:{search:""}},URLSearchParams,Intl,Date,console})};
 }
 const login=pageContext('login');
 vm.runInContext(fs.readFileSync('src/frontend/js/login.js','utf8'),login.context);

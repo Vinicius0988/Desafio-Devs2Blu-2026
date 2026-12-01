@@ -8,6 +8,7 @@ O projeto atende uma única fazenda. O backend usa Java 21 e Spring Boot; o fron
 
 - `src/backend/AgroBoi`: API, regras de negócio, persistência e testes.
 - `src/frontend`: páginas e scripts da interface, ainda sem integração com a API.
+- [Frontend: login, sessão e comunicação com a API](docs/FRONTEND_API.md).
 - [Passo a passo de execução no IntelliJ](docs/EXECUCAO_INTELLIJ.md).
 - [Banco e configuração do esquema](banco/README.md).
 - [Dicionário das 12 tabelas](banco/DICIONARIO_DE_DADOS.md).
@@ -44,7 +45,7 @@ No terminal, após configurar as mesmas variáveis no ambiente, execute em `src/
 
 No Linux/macOS, use `./mvnw spring-boot:run`. O projeto não carrega `.env` automaticamente. As configurações do IntelliJ e as variáveis de um terminal são independentes.
 
-Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. As telas ainda precisam ser integradas ao backend.
+Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. O login do frontend já consome a API e envia o token automaticamente; os cadastros e indicadores ainda precisam ser integrados.
 
 ## API REST
 
@@ -88,11 +89,11 @@ Para registros existentes, `DELETE` de animais, movimentações e vendas respond
 
 Backend: entidades, repositories, services com regras, controllers, mapeador de DTOs, tratamento de erros, segurança JWT, administrador inicial, dashboard, relatórios e documentação OpenAPI implementados.
 
-Frontend: animais, saúde e alimentação usam dados locais (`localStorage`); outras telas têm comportamento demonstrativo ou incompleto. `api.js` está vazio e o login apenas valida campos. A integração com o backend está pendente.
+Frontend: cliente HTTP, login real, consulta da conta, token automático, sessão, logout e erros implementados. Animais, saúde e alimentação ainda usam cadastros locais (`localStorage`); demais telas têm dados demonstrativos ou estão incompletas. Consulte o [guia do frontend](docs/FRONTEND_API.md).
 
 A lista atualizada está em [Tarefas e pendências](docs/PENDENCIAS.md), com itens concluídos e a ordem de implementação.
 
-Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). O próximo passo é integrar a base do frontend, seguido das telas, testes pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
+Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). A base do frontend está integrada. O próximo passo é integrar as telas, seguido dos testes completos pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
 
 ## Testes
 
@@ -109,9 +110,9 @@ A execução desta etapa passou nos 61 testes. A suíte cobre regras de negócio
 Para os testes de contrato do frontend, com Node.js instalado, a partir da raiz:
 
 ```powershell
-node --test src/frontend/tests/contracts.test.cjs
+node --test src/frontend/tests/*.test.cjs
 ```
 
-Esses testes verificam contratos e comportamento local; não fazem chamadas à API.
+Os 17 testes Node verificam contratos e o cliente HTTP com respostas controladas. Há também testes opcionais de navegador e um teste contra backend em execução, descritos no [guia do frontend](docs/FRONTEND_API.md).
 
 A suíte opcional no MariaDB real tem execução separada: [Validação MariaDB](docs/VALIDACAO_MARIADB.md). Ela cria e remove um banco descartável, sem usar os dados da fazenda.

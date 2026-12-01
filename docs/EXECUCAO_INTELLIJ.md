@@ -123,7 +123,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
 
 Abra `http://127.0.0.1:5500`. O endereço deve coincidir com uma entrada de `CORS_ORIGENS`; `localhost` e `127.0.0.1` são origens distintas. Informe somente protocolo, host e porta, separados por vírgula, sem caminho ou barra final. `*`, padrões com curingas, `null` e `file://` não são aceitos.
 
-As telas ainda não consomem a API. Configurar CORS prepara a comunicação, mas não implementa essa integração. O Swagger servido pelo próprio backend não depende da origem do servidor estático.
+O login e a verificação de sessão já consomem a API. Entre pela página de login com sua conta administrativa; o token será enviado automaticamente. Os cadastros e indicadores ainda dependem da integração das próximas telas. Veja o [guia do frontend](FRONTEND_API.md). O Swagger servido pelo próprio backend não depende da origem do servidor estático.
 
 ## 7. MySQL e produção
 
