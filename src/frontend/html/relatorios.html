@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroBoi | Relatórios</title>
+  <link rel="stylesheet" href="../css/relatorios.css">
+  <script src="../js/relatorios.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
+    <nav>
+      <a href="dashboard.html">▦ <span>Dashboard</span></a>
+      <a href="animais.html">♧ <span>Rebanho</span></a>
+      <a href="saude.html">♡ <span>Saúde e vacinação</span></a>
+      <a href="alimentacao.html">◉ <span>Alimentação</span></a>
+      <a href="pesagem.html">⚖ <span>Pesagem</span></a>
+      <a href="reproducao.html">⌁ <span>Reprodução</span></a>
+      <a href="financeiro.html">＄ <span>Financeiro</span></a>
+      <a class="active" href="relatorios.html">▤ <span>Relatórios</span></a>
+    </nav>
+    <div class="sidebar-foot">AgroBoi · Controle do rebanho</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">ANÁLISE DA PROPRIEDADE</p><h1>Relatórios</h1><p class="sub">Visualize os principais indicadores registrados no AgroBoi.</p></div>
+      <div class="header-actions"><span class="updated" id="updatedAt">Atualizado agora</span><button class="primary" id="printReport">↧ Exportar / Imprimir</button></div>
+    </header>
+
+    <section class="filters panel">
+      <div><label for="period">Período dos lançamentos financeiros</label><select id="period"><option value="all">Todo o período</option><option value="month">Este mês</option><option value="year">Este ano</option></select></div>
+      <button class="secondary" id="refresh">↻ Atualizar dados</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span class="stat-icon">♧</span><div><small>Animais cadastrados</small><strong id="animalsTotal">0</strong><em id="animalsHint">Registros no rebanho</em></div></article>
+      <article class="stat"><span class="stat-icon">⌁</span><div><small>Eventos reprodutivos</small><strong id="reproductionTotal">0</strong><em>Registros encontrados</em></div></article>
+      <article class="stat"><span class="stat-icon">↗</span><div><small>Receitas no período</small><strong id="incomeTotal">R$ 0,00</strong><em>Entradas financeiras</em></div></article>
+      <article class="stat"><span class="stat-icon">↘</span><div><small>Despesas no período</small><strong id="expenseTotal">R$ 0,00</strong><em>Saídas financeiras</em></div></article>
+    </section>
+
+    <section class="report-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Resumo financeiro</h2><p>Comparação entre receitas e despesas.</p></div></div>
+        <div class="balance" id="balance">R$ 0,00</div><div class="balance-label">Saldo do período selecionado</div>
+        <div class="bar-group">
+          <div class="bar-label"><span>Receitas</span><b id="incomeLabel">R$ 0,00</b></div>
+          <div class="track"><div class="bar revenue" id="incomeBar"></div></div>
+          <div class="bar-label"><span>Despesas</span><b id="expenseLabel">R$ 0,00</b></div>
+          <div class="track"><div class="bar expenses" id="expenseBar"></div></div>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Visão geral do rebanho</h2><p>Distribuição conforme os cadastros disponíveis.</p></div></div>
+        <div class="herd-number"><strong id="herdNumber">0</strong><span>animais registrados</span></div>
+        <div class="detail-row"><span>Ativos</span><b id="activeAnimals">0</b></div>
+        <div class="detail-row"><span>Em acompanhamento</span><b id="monitorAnimals">0</b></div>
+        <div class="detail-row"><span>Outros status</span><b id="otherAnimals">0</b></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head"><div><h2>Últimas movimentações financeiras</h2><p>Registros mais recentes encontrados no navegador.</p></div><span class="small-tag" id="financialCount">0 lançamentos</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Tipo</th><th>Categoria</th><th>Data</th><th>Valor</th></tr></thead><tbody id="recentEntries"></tbody></table><div class="empty" id="emptyFinance">Ainda não há movimentações financeiras cadastradas.</div></div>
+    </section>
+    <p class="notice">Os relatórios utilizam os dados locais disponíveis neste navegador. Para relatórios consolidados entre usuários e dispositivos, será necessária a integração com a API e o banco de dados.</p>
+  </main>
+</body></html>
