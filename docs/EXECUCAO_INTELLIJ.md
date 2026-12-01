@@ -123,7 +123,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
 
 Abra `http://127.0.0.1:5500`. O endereço deve coincidir com uma entrada de `CORS_ORIGENS`; `localhost` e `127.0.0.1` são origens distintas. Informe somente protocolo, host e porta, separados por vírgula, sem caminho ou barra final. `*`, padrões com curingas, `null` e `file://` não são aceitos.
 
-O login e a verificação de sessão já consomem a API. Entre pela página de login com sua conta administrativa; o token será enviado automaticamente. Os cadastros e indicadores ainda dependem da integração das próximas telas. Veja o [guia do frontend](FRONTEND_API.md). O Swagger servido pelo próprio backend não depende da origem do servidor estático.
+O login e a verificação de sessão já consomem a API. Entre pela página de login com sua conta administrativa; o token será enviado automaticamente. Cadastros e indicadores já consultam/gravam na API. Veja o [guia do frontend](FRONTEND_API.md). O Swagger servido pelo próprio backend não depende da origem do servidor estático.
 
 ## 7. MySQL e produção
 
@@ -187,4 +187,4 @@ A conexão e a estrutura básica do banco foram verificadas por consultas de lei
 - Criação e listagem de raça por `POST /api/racas` e `GET /api/racas`.
 - Sucesso no teste solicitado de cadastro de animal; não foram registrados IDs ou conteúdo das respostas nesta documentação.
 
-Essas confirmações demonstraram autenticação e operações básicas no banco real. Em 30/11/2026, a validação foi complementada por testes de manejo, vendas, rollback e concorrência em banco isolado: [relatório e execução](VALIDACAO_MARIADB.md). A integração das telas com a API continua pendente. Nenhuma senha ou token real é registrado aqui.
+Essas confirmações demonstraram autenticação e operações básicas no banco real. Em 30/11/2026, a validação foi complementada por testes de manejo, vendas, rollback e concorrência em banco isolado: [relatório e execução](VALIDACAO_MARIADB.md). As telas foram integradas em 01/12/2026; consulte o [guia do frontend](FRONTEND_API.md). Nenhuma senha ou token real é registrado aqui.

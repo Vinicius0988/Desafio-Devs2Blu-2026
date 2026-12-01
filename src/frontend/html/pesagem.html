@@ -1,81 +1,39 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-session="checking">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pesagem | AgroBoi</title>
-  <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="../css/pesagem.css">
-  <script src="../js/pesagem.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesagens | AgroBoi</title>
+<link rel="stylesheet" href="../css/screens.css">
+<link rel="stylesheet" href="../css/session.css">
+<script src="../js/config.js" defer>
+</script>
+<script src="../js/api.js" defer>
+</script>
+<script src="../js/session.js" defer>
+</script>
+<script src="../js/screens.js" defer>
+</script>
 </head>
-<body>
-  <div class="app-layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
-      <nav class="side-nav">
-        <span class="nav-label">MENU PRINCIPAL</span>
-        <a href="dashboard.html">▦ <span>Dashboard</span></a>
-        <a href="animais.html">♧ <span>Rebanho</span></a>
-        <a href="saude.html">✚ <span>Saúde e vacinação</span></a>
-        <a href="alimentacao.html">◉ <span>Alimentação</span></a>
-        <a class="active" href="pesagem.html">⚖ <span>Pesagem</span></a>
-        <a href="reproducao.html">♡ <span>Reprodução</span></a>
-        <a href="financeiro.html">＄ <span>Financeiro</span></a>
-        <a href="relatorios.html">▤ <span>Relatórios</span></a>
-      </nav>
-      <div class="sidebar-footer"><span class="avatar">CA</span><div><strong>Administrador</strong><small>AgroBoi</small></div></div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
-        <div><span class="eyebrow">DESENVOLVIMENTO DO REBANHO</span><h1>Pesagem</h1></div>
-        <div class="topbar-date" id="todayDate"></div>
-      </header>
-
-      <section class="weight-summary">
-        <article class="weight-stat"><span class="weight-icon">⚖</span><div><small>Pesagens registradas</small><strong id="totalWeights">0</strong><span>Histórico cadastrado</span></div></article>
-        <article class="weight-stat"><span class="weight-icon green">↗</span><div><small>Peso médio atual</small><strong id="averageWeight">0 kg</strong><span>Última pesagem por animal</span></div></article>
-        <article class="weight-stat"><span class="weight-icon amber">＋</span><div><small>Variação média</small><strong id="averageGain">0 kg</strong><span>Entre pesagens consecutivas</span></div></article>
-      </section>
-
-      <section class="weight-panel">
-        <div class="weight-heading">
-          <div><span class="eyebrow">CONTROLE DE PESO</span><h2>Histórico de pesagens</h2><p>Registre o peso e acompanhe a evolução de cada animal.</p></div>
-          <button class="primary-btn" id="openForm">＋ Nova pesagem</button>
-        </div>
-        <div class="weight-toolbar">
-          <input id="searchWeight" type="search" placeholder="Buscar por identificação do animal...">
-          <select id="animalFilter" aria-label="Filtrar animal"><option value="">Todos os animais</option></select>
-        </div>
-        <div class="weight-table-wrap">
-          <table class="weight-table">
-            <thead><tr><th>Animal</th><th>Data</th><th>Peso registrado</th><th>Pesagem anterior</th><th>Variação</th><th>Ações</th></tr></thead>
-            <tbody id="weightTableBody"></tbody>
-          </table>
-          <div class="weight-empty" id="emptyState" hidden>Nenhuma pesagem encontrada.</div>
-        </div>
-      </section>
-
-      <section class="weight-tip"><strong>Indicador:</strong> a variação compara o registro com a pesagem imediatamente anterior do mesmo animal. Ela não representa, por si só, ganho diário ou desempenho zootécnico.</section>
-    </main>
-  </div>
-
-  <div class="weight-modal-backdrop" id="weightModal" hidden>
-    <section class="weight-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="weight-modal-heading"><div><span class="eyebrow">CONTROLE DE PESO</span><h2 id="modalTitle">Nova pesagem</h2></div><button class="weight-close" id="closeForm" aria-label="Fechar">×</button></div>
-      <form id="weightForm">
-        <input type="hidden" id="weightId">
-        <label>Identificação do animal<input id="animalId" required maxlength="25" placeholder="Ex.: 025"></label>
-        <div class="weight-form-grid">
-          <label>Data da pesagem<input id="weightDate" type="date" required></label>
-          <label>Peso (kg)<input id="weightValue" type="number" min="0.1" step="0.1" required placeholder="Ex.: 480"></label>
-        </div>
-        <label>Observações<textarea id="weightNotes" rows="3" maxlength="300" placeholder="Condições ou observações da pesagem (opcional)"></textarea></label>
-        <div class="weight-form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancelar</button><button type="submit" class="primary-btn">Salvar pesagem</button></div>
-        <p class="weight-feedback" id="formFeedback" role="alert"></p>
-      </form>
-    </section>
-  </div>
+<body data-page="pesagem">
+<header>
+<a href="dashboard.html">AgroBoi</a>
+<h1>Pesagens</h1>
+</header>
+<nav aria-label="Navegação principal">
+<a href="dashboard.html">Visão geral</a>
+<a href="fazenda.html">Minha fazenda</a>
+<a href="racas.html">Raças</a>
+<a href="animais.html">Rebanho</a>
+<a href="saude.html">Saúde e vacinação</a>
+<a href="alimentacao.html">Alimentação</a>
+<a href="pesagem.html" aria-current="page">Pesagens</a>
+<a href="reproducao.html">Reprodução</a>
+<a href="financeiro.html">Financeiro</a>
+<a href="movimentacoes.html">Movimentações</a>
+<a href="relatorios.html">Relatórios</a>
+</nav>
+<main id="screen">
+</main>
 </body>
 </html>
