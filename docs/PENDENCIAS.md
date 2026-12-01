@@ -25,16 +25,16 @@ Atualizada em 30/11/2026 com base no código local e nos testes manuais confirma
 - [x] Conferir dashboard e relatórios com os registros criados.
 - [x] Registrar resultados e eventuais diferenças do esquema/servidor real. A conferência de tabelas e colunas não comprova compatibilidade completa.
 
-Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do Hibernate. A execução incluiu falha parcial de venda e duas tentativas concorrentes. O próximo passo é a etapa 2: integração da base do frontend.
+Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do Hibernate. A execução incluiu falha parcial de venda e duas tentativas concorrentes. A base do frontend também foi integrada; o próximo passo é a etapa 3.
 
-### 2. Integrar a base do frontend
+### 2. Base do frontend — concluída
 
-- [ ] Implementar `api.js` com endereço configurável da API e chamadas HTTP.
-- [ ] Integrar login, envio automático do token e consulta da própria conta.
-- [ ] Tratar sessão expirada, logout e respostas 401/403.
-- [ ] Exibir erros da API e estados de carregamento nas telas.
+- [x] Implementar `api.js` com endereço configurável da API e chamadas HTTP.
+- [x] Integrar login, envio automático do token e consulta da própria conta.
+- [x] Tratar sessão expirada, logout e respostas 401/403.
+- [x] Exibir erros e carregamento no login e na verificação de sessão; disponibilizar tratamento compartilhado para as próximas telas.
 
-Concluir quando o navegador conseguir autenticar e consultar dados protegidos sem intervenção manual no token.
+Validado com 17 testes Node, navegador com API simulada e navegador contra Spring/H2, sem inserir token manualmente. Veja [Frontend/API](FRONTEND_API.md). Os formulários de negócio e indicadores permanecem na etapa 3.
 
 ### 3. Integrar as telas na ordem das dependências
 

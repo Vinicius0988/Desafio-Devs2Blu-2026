@@ -46,8 +46,10 @@ passwordInput.addEventListener("input", () => {
   passwordInput.classList.remove("invalid");
 });
 
-loginForm.addEventListener("submit", (event) => {
+let submitting = false;
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (submitting) return;
   clearErrors();
 
   const email = emailInput.value.trim();
@@ -73,11 +75,22 @@ loginForm.addEventListener("submit", (event) => {
 
   if (hasError) return;
 
-  // A autenticação real será implementada quando o Backend/API estiver pronto.
-  showFeedback(
-    "Campos validados. A autenticação será concluída após a integração com o Backend.",
-    "info"
-  );
+  const submit = document.getElementById("loginSubmit");
+  submitting = true;
+  submit.disabled = true;
+  loginForm.setAttribute("aria-busy", "true");
+  showFeedback("Entrando…", "info");
+  try {
+    await window.AgroBoiApi.login(email, password, document.getElementById("remember").checked);
+    passwordInput.value = "";
+    window.location.replace("dashboard.html");
+  } catch (error) {
+    showFeedback(error.message || "Não foi possível entrar. Tente novamente.", "error");
+  } finally {
+    submitting = false;
+    submit.disabled = false;
+    loginForm.setAttribute("aria-busy", "false");
+  }
 });
 
 forgotPassword.addEventListener("click", () => {
@@ -86,3 +99,7 @@ forgotPassword.addEventListener("click", () => {
     "info"
   );
 });
+
+const reason = new URLSearchParams(window.location.search).get("motivo");
+if (reason === "sessao") showFeedback("Sua sessão terminou. Entre novamente.", "info");
+if (reason === "permissao") showFeedback("Esta conta não tem acesso à gestão da fazenda.", "error");

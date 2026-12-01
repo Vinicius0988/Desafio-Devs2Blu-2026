@@ -407,3 +407,4 @@ input {
     margin-bottom: 45px;
   }
 }
+.submit-button:disabled { opacity: .65; cursor: wait; }
