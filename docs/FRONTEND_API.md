@@ -1,4 +1,4 @@
-# Base do frontend integrada à API
+# Frontend integrado à API
 
 ## Como executar
 
@@ -23,7 +23,23 @@ O CORS do backend deve permitir `http://127.0.0.1:5500` (já incluído no padrã
 - `session.js`: consulta da conta nas páginas protegidas, carregamento, tentativa novamente em falhas de conexão, sessão expirada e saída da conta.
 - Todas as páginas existentes em `html`, exceto login, carregam a verificação de acesso antes de mostrar o conteúdo. O backend continua sendo a autoridade para as permissões.
 
-Login e acesso à própria conta estão integrados. Cadastros de animais, manejo, financeiro e indicadores ainda usam dados locais/demonstrativos ou telas incompletas; sua integração é a próxima etapa. Os dados locais anteriores são preservados, inclusive ao sair da conta.
+As telas agora consultam e gravam na API por meio de `screens.js`, com layout compartilhado em `screens.css`:
+
+| Tela | Operações |
+|---|---|
+| Minha fazenda | Consultar e salvar os dados da propriedade única |
+| Raças | Listar, criar, editar e excluir quando não houver referências |
+| Rebanho | Listar, pesquisar e cadastrar/editar animais com seleção de raça, mãe e pai |
+| Pesagens, saúde, alimentação e reprodução | Consultar, cadastrar, editar e excluir registros conforme as regras do backend |
+| Financeiro | Despesas e vendas com vários animais, valores individuais e total |
+| Movimentações | Consultar e registrar entradas/saídas sem alterar o histórico confirmado |
+| Dashboard e relatórios | Indicadores reais e consultas por período quando suportado pelo endpoint |
+
+Os cadastros não usam mais `localStorage` como banco. Dados locais anteriores não são apagados nem importados automaticamente; revise-os antes de recadastrar. A opção de manter a sessão conectada continua usando armazenamento local apenas para autenticação.
+
+Os formulários usam seleção por identificação/nome dos animais, enviando IDs à API. Campos de custo/lote demonstrativos que não existem no contrato foram substituídos pelos campos do backend. Custos são lançados em Despesas. Exclusão de animais e alteração/exclusão de vendas e movimentações confirmadas não são oferecidas. Sexo e nascimento ficam bloqueados ao editar um animal.
+
+Cada consulta tem estado de carregamento e botão de atualização. Gravações mostram sucesso apenas após a resposta da API; erros preservam o formulário. As listas têm busca local sobre os resultados recebidos, sem paginação. O endereço antigo `cadastro.html` redireciona ao Rebanho.
 
 ## Sessão e erros
 
@@ -35,7 +51,7 @@ A saída remove somente o armazenamento de autenticação. Tokens não são revo
 
 O cliente trata JSON de erro da aplicação, respostas vazias de 401/403, erro interno, resposta inválida e indisponibilidade/timeout. Não há repetição automática de operações de gravação. A recuperação de senha ainda não está implementada.
 
-## Uso nas próximas telas
+## Estrutura das telas
 
 Carregue `config.js` e `api.js` antes dos scripts da tela. Nas páginas protegidas, use também `session.css` e `session.js`, mantendo `data-session="checking"` no elemento HTML.
 
@@ -93,3 +109,16 @@ node src/frontend/tests/browser-live.cjs
 ```
 
 O servidor estático e o navegador criados pelos scripts são encerrados automaticamente. A preparação e o desligamento do backend para `browser-live.cjs` ficam a cargo de quem executa o teste.
+
+## Validação das telas em 01/12/2026
+
+O teste `browser-flows.cjs` passou no Microsoft Edge com Spring real e H2 em memória, incluindo cadastro da fazenda, raça, pai/mãe/filha, alteração de nome, pesagem, vacinação, alimentação, exclusão permitida, reprodução, despesa, venda com dois animais, movimentação, dashboard e os cinco relatórios. Foram verificadas duplicidade sem perda do formulário, recuperação de falha de consulta, persistência após recarregar a página e bloqueios de edição/exclusão no frontend.
+
+O teste **cria registros e exclui registros de alimentação**. Execute somente contra uma instância descartável de testes, nunca usando a conta/banco da fazenda. Use as mesmas variáveis de `browser-live.cjs`, mas aponte `FRONTEND_TEST_API` para essa instância:
+
+```powershell
+$env:FRONTEND_TEST_DISPOSABLE = 'true'
+node src/frontend/tests/browser-flows.cjs
+```
+
+Essa verificação não substitui a homologação final das telas com MariaDB, diferentes navegadores e reinicialização do backend. O banco real da fazenda não foi modificado nesta etapa.

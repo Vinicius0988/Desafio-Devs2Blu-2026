@@ -45,7 +45,7 @@ No terminal, após configurar as mesmas variáveis no ambiente, execute em `src/
 
 No Linux/macOS, use `./mvnw spring-boot:run`. O projeto não carrega `.env` automaticamente. As configurações do IntelliJ e as variáveis de um terminal são independentes.
 
-Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. O login do frontend já consome a API e envia o token automaticamente; os cadastros e indicadores ainda precisam ser integrados.
+Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. O login do frontend já consome a API e envia o token automaticamente; os cadastros, manejo, financeiro e indicadores também consomem a API.
 
 ## API REST
 
@@ -89,11 +89,11 @@ Para registros existentes, `DELETE` de animais, movimentações e vendas respond
 
 Backend: entidades, repositories, services com regras, controllers, mapeador de DTOs, tratamento de erros, segurança JWT, administrador inicial, dashboard, relatórios e documentação OpenAPI implementados.
 
-Frontend: cliente HTTP, login real, consulta da conta, token automático, sessão, logout e erros implementados. Animais, saúde e alimentação ainda usam cadastros locais (`localStorage`); demais telas têm dados demonstrativos ou estão incompletas. Consulte o [guia do frontend](docs/FRONTEND_API.md).
+Frontend: cliente HTTP, login real, consulta da conta, token automático, sessão, logout e erros implementados. Fazenda, raças, animais, manejo, reprodução, financeiro, movimentações, dashboard e relatórios estão integrados à API. Dados locais antigos permanecem preservados e não são importados automaticamente. Consulte o [guia do frontend](docs/FRONTEND_API.md).
 
 A lista atualizada está em [Tarefas e pendências](docs/PENDENCIAS.md), com itens concluídos e a ordem de implementação.
 
-Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). A base do frontend está integrada. O próximo passo é integrar as telas, seguido dos testes completos pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
+Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). A base do frontend está integrada. As telas estão integradas e o fluxo foi testado pelo navegador com Spring/H2. Faltam homologação final com MariaDB, reinicialização do backend e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
 
 ## Testes
 

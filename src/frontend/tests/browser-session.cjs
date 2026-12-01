@@ -58,7 +58,7 @@ const server = http.createServer((req,res)=>{
   role='ADMINISTRADOR';mode='network';await login();await page.getByText('Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.',{exact:true}).waitFor();
   mode='ok';await login();await page.waitForURL('**/dashboard.html');await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
   mode='server';await page.reload();await page.getByRole('button',{name:'Tentar novamente',exact:true}).waitFor();
-  assert.equal(await page.locator('.app-shell').isVisible(),false);
+  assert.equal(await page.locator('#screen').isVisible(),false);
   mode='ok';await page.getByRole('button',{name:'Tentar novamente',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
   mode='unauthorized';await page.evaluate(()=>window.AgroBoiApi.request('/animais').catch(()=>{}));await page.waitForURL('**/login.html?motivo=sessao');
   await page.evaluate(()=>sessionStorage.setItem('agroboi_auth_v1',JSON.stringify({token:'vencido',expiresAt:1})));

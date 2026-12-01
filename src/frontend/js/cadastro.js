@@ -1,1 +1,1 @@
-document.getElementById('animal-form').addEventListener('submit', event => event.preventDefault());
+// Tela integrada por screens.js; mantido para compatibilidade com referências antigas.
