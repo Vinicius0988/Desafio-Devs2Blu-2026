@@ -1,54 +1,141 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-session="checking">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgroBoi | Financeiro</title>
-  <link rel="stylesheet" href="../css/financeiro.css">
-  <link rel="stylesheet" href="../css/session.css">
-  <link rel="stylesheet" href="../css/integracao.css">
-  <script src="../js/config.js" defer></script>
-  <script src="../js/api.js" defer></script>
-  <script src="../js/navigation.js" defer></script>
-  <script src="../js/session.js" defer></script>
-  <script src="../js/ui.js" defer></script>
-  <script src="../js/domain.js" defer></script>
-  <script src="../js/financeiro.js" defer></script>
-  <link rel="stylesheet" href="../css/brand.css">
-  <link rel="stylesheet" href="../css/navigation.css">
-</head>
-<body data-page="financeiro">
-  <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
-  <main class="main app-main">
-    <header class="topbar">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBoi | Financeiro</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/session.css">
+    <link rel="stylesheet" href="../css/integracao.css">
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/session.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/domain.js" defer></script>
+    <script src="../js/financeiro.js" defer></script>
+    <link rel="stylesheet" href="../css/brand.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+  </head>
+  <body data-page="financeiro">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
+    <main class="main-content app-main">
+      <header class="topbar">
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button>
-      <div><p class="eyebrow">GESTÃO DA PROPRIEDADE</p><h1>Financeiro</h1><p class="sub">Acompanhe receitas, despesas e o resultado da atividade rural.</p></div>
-      <div class="user-chip"><span class="avatar">P</span><span><b>Produtor</b><small>Administrador</small></span></div>
-    </header>
-    <section class="stats">
-      <article class="stat"><span class="stat-icon">↗</span><div><small>Receitas registradas</small><strong id="incomeTotal">R$ 0,00</strong></div></article>
-      <article class="stat"><span class="stat-icon">↘</span><div><small>Despesas registradas</small><strong id="expenseTotal">R$ 0,00</strong></div></article>
-      <article class="stat"><span class="stat-icon">＝</span><div><small>Saldo registrado</small><strong id="balanceTotal">R$ 0,00</strong></div></article>
-      <article class="stat"><span class="stat-icon">▤</span><div><small>Lançamentos</small><strong id="entryCount">0</strong></div></article>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div><h2>Movimentações financeiras</h2><p>Registre e consulte entradas e saídas da propriedade.</p></div><button class="primary" id="openForm">＋ Nova despesa ou venda</button></div>
-      <div class="toolbar">
-        <input id="search" type="search" placeholder="Buscar descrição ou categoria...">
-        <select id="kindFilter"><option value="">Despesas e vendas</option><option value="vendas">Vendas</option><option value="despesas">Despesas</option></select>
-        <select id="categoryFilter"><option value="">Todas as categorias</option><option value="VENDA">Venda de animais</option><option value="ALIMENTACAO">Alimentação</option><option value="SAUDE">Saúde</option><option value="COMPRA_ANIMAL">Compra de animal</option><option value="MANUTENCAO">Manutenção</option><option value="OUTRA">Outra</option></select>
+        <div class="breadcrumb">
+          <a href="dashboard.html">Visão geral</a>
+          <span>/</span>
+          <strong>Financeiro</strong>
+        </div>
+        <div class="user-area">
+          <div class="today" id="todayDate"></div>
+          <div class="avatar" aria-hidden="true">P</div>
+          <div class="user-info">
+            <strong>Produtor</strong>
+            <small>Administrador</small>
+          </div>
+        </div>
+      </header>
+      <section class="page-content">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">CONTROLE DO REBANHO</span>
+            <h1>Financeiro</h1>
+            <p class="sub">Acompanhe receitas, despesas e o resultado da atividade rural.</p>
+          </div>
+          <button class="primary-button" id="openForm">＋ Nova despesa ou venda</button>
+        </div>
+        <section class="summary-grid summary-grid--four">
+          <article class="summary-card">
+            <span>Receitas registradas</span>
+            <strong id="incomeTotal">R$ 0,00</strong>
+            <small>Registros no sistema</small>
+          </article>
+          <article class="summary-card">
+            <span>Despesas registradas</span>
+            <strong id="expenseTotal">R$ 0,00</strong>
+            <small>Registros no sistema</small>
+          </article>
+          <article class="summary-card">
+            <span>Saldo registrado</span>
+            <strong id="balanceTotal">R$ 0,00</strong>
+            <small>Registros no sistema</small>
+          </article>
+          <article class="summary-card">
+            <span>Lançamentos</span>
+            <strong id="entryCount">0</strong>
+            <small>Registros no sistema</small>
+          </article>
+        </section>
+        <section class="panel list-panel">
+          <div class="list-heading">
+            <div>
+              <h2>Movimentações financeiras</h2>
+              <p>Registre e consulte entradas e saídas da propriedade.</p>
+            </div>
+            <div class="list-tools">
+              <input id="search" type="search" placeholder="Buscar descrição ou categoria..." aria-label="Buscar descrição ou categoria...">
+              <select id="kindFilter" aria-label="Despesas e vendas">
+                <option value="">Despesas e vendas</option>
+                <option value="vendas">Vendas</option>
+                <option value="despesas">Despesas</option>
+              </select>
+              <select id="categoryFilter" aria-label="Todas as categorias">
+                <option value="">Todas as categorias</option>
+                <option value="VENDA">Venda de animais</option>
+                <option value="ALIMENTACAO">Alimentação</option>
+                <option value="SAUDE">Saúde</option>
+                <option value="COMPRA_ANIMAL">Compra de animal</option>
+                <option value="MANUTENCAO">Manutenção</option>
+                <option value="OUTRA">Outra</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th>Tipo</th>
+                  <th>Categoria</th>
+                  <th>Data</th>
+                  <th>Valor</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="entriesTable"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">Nenhum lançamento encontrado.</div>
+          </div>
+        </section>
+        <footer class="footer">
+          ©
+          <span id="currentYear"></span>
+          AgroBoi · Sistema de Gestão de Rebanhos Bovinos
+        </footer>
+      </section>
+    </main>
+    <div class="app-modal-backdrop" id="entryModal" aria-hidden="true">
+      <div class="panel app-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MOVIMENTAÇÃO</p>
+            <h2 id="modalTitle">Nova despesa ou venda</h2>
+          </div>
+          <button class="close-button" id="closeForm" type="button" aria-label="Fechar">×</button>
+        </div>
+        <form id="entryForm">
+          <label class="api-kind">Tipo de lançamento<select id="entryKind"><option value="despesas">Despesa</option><option value="vendas">Venda de animais</option></select></label>
+          <div class="form-grid api-fields"></div>
+          <div class="api-sale-items" hidden></div>
+          <p class="api-form-feedback" role="status" aria-live="polite"></p>
+          <div class="form-actions api-form-actions">
+            <button type="button" class="secondary-button" data-cancel>Cancelar</button>
+            <button type="submit" class="primary-button">Salvar registro</button>
+          </div>
+        </form>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Tipo</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="entriesTable"></tbody></table><div class="empty" id="emptyState">Nenhum lançamento encontrado.</div></div>
-    </section>
-
-  </main>
-  <div class="modal" id="entryModal" aria-hidden="true"><div class="modal-card">
-    <div class="modal-head"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h2 id="modalTitle">Nova despesa ou venda</h2></div><button class="close" id="closeForm">×</button></div>
-    <form id="entryForm">
-        <label class="api-kind">Tipo de lançamento<select id="entryKind"><option value="despesas">Despesa</option><option value="vendas">Venda de animais</option></select></label>
-        <div class="form-grid api-fields"></div>
-        <div class="api-sale-items" hidden></div>
-        <p class="api-form-feedback" role="status" aria-live="polite"></p>
-        <div class="form-actions api-form-actions"><button type="button" class="secondary-button secondary-btn secondary" data-cancel>Cancelar</button><button type="submit" class="primary-button primary-btn primary">Salvar registro</button></div>
-      </form>
-  </div></div>
-</body></html>
+    </div>
+  </body>
+</html>

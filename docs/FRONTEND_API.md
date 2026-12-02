@@ -138,6 +138,8 @@ Validações executadas:
 O teste de conciliação **grava dados e exclui registros de alimentação**. Use exclusivamente banco descartável. Exemplo de backend temporário, em um terminal separado na pasta `src/backend/AgroBoi`, com JDK 21 ou superior:
 
 ```powershell
+# Segredo exclusivo do teste descartável; não utilizar em produção.
+$env:JWT_SECRET = 'segredo-exclusivo-para-teste-descartavel-agroboi-2026-1234567890'
 ./mvnw.cmd -B -ntp '-Dspring-boot.run.useTestClasspath=true' '-Dspring-boot.run.profiles=test' '-Dspring-boot.run.arguments=--server.port=18080 --spring.datasource.url=jdbc:h2:mem:frontend-concilia --spring.datasource.driver-class-name=org.h2.Driver --spring.datasource.username=sa --spring.datasource.password= --spring.jpa.hibernate.ddl-auto=create-drop --agroboi.admin.email=browser@teste.invalid --agroboi.admin.senha=senha-exclusiva-teste --agroboi.cors.origens=http://127.0.0.1:15500' spring-boot:run
 ```
 
@@ -162,23 +164,25 @@ Saúde, alimentação e pesagens carregavam `dashboard.css`, mas seus menus usav
 O teste `browser-session.cjs` passou a conferir altura e alinhamento de cada link, destaque da página atual, abertura/fechamento e navegação em 390 px. A verificação de alinhamento reproduziu o erro antes da correção e passou nas três telas após o ajuste. Os testes usam API simulada e não alteram o banco.
 
 
-## Padrão visual das telas de manejo
+## Padrão visual das telas internas
 
-Saúde, Alimentação e Pesagem compartilham `animais.css` com Rebanho: fontes, menu, cabeçalho com navegação e usuário, margens do conteúdo, título, cartões, botões, filtros e tabelas usam os mesmos componentes. As três páginas também carregam as mesmas fontes DM Sans e Manrope.
+As 12 páginas autenticadas compartilham `css/app.css`, seguindo o padrão aprovado de Saúde e vacinação: barra de sessão ocupando a largura do conteúdo, cabeçalho com navegação/data/usuário, título e ação principal, cartões simples, painel de listagem com filtros e tabela. Todas carregam as fontes DM Sans e Manrope. Login conserva sua apresentação específica.
 
-`manejo.css` complementa somente as janelas de cadastro, a quebra dos filtros quando falta espaço e o fechamento do menu móvel. As páginas não carregam mais os antigos estilos específicos `saude.css`, `alimentacao.css` e `pesagem.css`, que definiam medidas diferentes. Os IDs usados pelos adaptadores e os contratos da API foram preservados.
+A estrutura comum é `main.main-content.app-main`, `header.topbar` e `section.page-content`. Dentro do conteúdo ficam `page-heading`, `summary-grid`, `summary-card` e `panel`. Nas listas, use `list-heading`, `list-tools` e `table-scroll`. O botão de cadastro fica no título da página. Indicadores com quatro cartões usam `summary-grid--four`; gráficos e relatórios conservam seus componentes específicos dentro do mesmo padrão.
 
-O teste de navegador compara os estilos efetivos de 19 componentes com a tela Rebanho, verifica que o botão de fechar não aparece no desktop e abre/fecha os formulários em desktop e celular. Foram revisadas capturas das três telas. Depois de atualizar os arquivos, use Ctrl+F5 se o navegador ainda apresentar uma versão anterior.
+As janelas usam `app-modal-backdrop` e `panel.app-modal`. Os modos de abertura (`hidden`, `open` e `show`) e os IDs dos formulários foram preservados para manter a integração. O cadastro inline de Rebanho continua usando `form-panel`. No celular, os filtros mantêm altura de 40 px, os cartões ficam em coluna e tabelas extensas rolam dentro do painel.
 
-A marca usa `brand.css` em todas as páginas, incluindo as versões desktop e móvel do login: nome AgroBoi e subtítulo Gestão rural aparecem juntos, com tipografia compartilhada.
+As telas internas não carregam mais folhas de estilo individuais, incluindo `animais.css` e `manejo.css`. Para alterar o padrão visual, edite `app.css`; os campos e mensagens gerados pela API ficam em `integracao.css`. Evite reintroduzir regras por página para cabeçalhos, cartões ou tabelas. A marca continua em `brand.css`, inclusive no login.
+
+Validação: 17 testes Node; comparação automatizada dos estilos, cabeçalhos, margens e filtros das 12 telas no Edge; abertura e fechamento dos formulários em desktop e celular; capturas revisadas; e fluxos de cadastro, edição/exclusão permitidas, vendas, movimentações, dashboard e cinco relatórios contra Spring com H2 descartável. Essa verificação não altera o banco da fazenda e não substitui a homologação com MariaDB. Use Ctrl+F5 após atualizar os arquivos se aparecerem estilos antigos.
 
 
 ## Menu lateral compartilhado
 
 Todas as 12 páginas autenticadas usam o mesmo menu, renderizado por `navigation.js` antes da inicialização de `session.js`. Assim, marca, links, ícones, ordem dos itens, rodapé e saída da conta são definidos uma única vez. Cadastro de bovinos destaca Rebanho como seção atual.
 
-`navigation.css` é carregado por último e define o fundo `#142d22`, largura de 252 px, fontes, alturas dos itens, destaque e rolagem. Seu escopo `#sidebar` prevalece sobre as regras antigas de cada módulo. O recuo do conteúdo acompanha a largura do menu em desktop e passa a zero até 760 px.
+`navigation.css` é carregado por último e define o fundo `#142d22`, largura de 252 px, fontes, alturas dos itens, destaque e rolagem. Seu escopo `#sidebar` mantém a navegação independente dos componentes de conteúdo. O recuo do conteúdo acompanha a largura do menu em desktop e passa a zero até 760 px.
 
 No celular, todas as telas têm o mesmo botão de abrir, painel com largura de 252 px, botão de fechar, fechamento por Escape ou clique fora e restauração do foco. O conteúdo de fundo fica inativo enquanto o menu está aberto.
 
-O teste de navegador compara estilos, links e posições em todas as páginas; verifica menu e recuo em 1280 e 1000 px; e abertura/fechamento em 390 px. As verificações de sessão, logout, formulários de manejo e equivalência visual com Rebanho continuam passando. As capturas de desktop e celular foram revisadas.
+O teste de navegador compara estilos, links e posições em todas as páginas; verifica menu e recuo em 1280 e 1000 px; e abertura/fechamento em 390 px. As verificações de sessão, logout, formulários de manejo e equivalência visual entre as telas continuam passando. As capturas de desktop e celular foram revisadas.
