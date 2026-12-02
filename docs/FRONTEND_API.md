@@ -160,3 +160,25 @@ Encerre o backend temporário ao terminar. Não execute esse teste contra o banc
 Saúde, alimentação e pesagens carregavam `dashboard.css`, mas seus menus usavam classes diferentes (`side-nav`, `nav-label` e links sem `nav-link`). A estrutura foi alinhada ao Dashboard, incluindo marca, item ativo e rodapé. No celular, o menu aberto fica acima da barra de sessão e possui botão de fechar.
 
 O teste `browser-session.cjs` passou a conferir altura e alinhamento de cada link, destaque da página atual, abertura/fechamento e navegação em 390 px. A verificação de alinhamento reproduziu o erro antes da correção e passou nas três telas após o ajuste. Os testes usam API simulada e não alteram o banco.
+
+
+## Padrão visual das telas de manejo
+
+Saúde, Alimentação e Pesagem compartilham `animais.css` com Rebanho: fontes, menu, cabeçalho com navegação e usuário, margens do conteúdo, título, cartões, botões, filtros e tabelas usam os mesmos componentes. As três páginas também carregam as mesmas fontes DM Sans e Manrope.
+
+`manejo.css` complementa somente as janelas de cadastro, a quebra dos filtros quando falta espaço e o fechamento do menu móvel. As páginas não carregam mais os antigos estilos específicos `saude.css`, `alimentacao.css` e `pesagem.css`, que definiam medidas diferentes. Os IDs usados pelos adaptadores e os contratos da API foram preservados.
+
+O teste de navegador compara os estilos efetivos de 19 componentes com a tela Rebanho, verifica que o botão de fechar não aparece no desktop e abre/fecha os formulários em desktop e celular. Foram revisadas capturas das três telas. Depois de atualizar os arquivos, use Ctrl+F5 se o navegador ainda apresentar uma versão anterior.
+
+A marca usa `brand.css` em todas as páginas, incluindo as versões desktop e móvel do login: nome AgroBoi e subtítulo Gestão rural aparecem juntos, com tipografia compartilhada.
+
+
+## Menu lateral compartilhado
+
+Todas as 12 páginas autenticadas usam o mesmo menu, renderizado por `navigation.js` antes da inicialização de `session.js`. Assim, marca, links, ícones, ordem dos itens, rodapé e saída da conta são definidos uma única vez. Cadastro de bovinos destaca Rebanho como seção atual.
+
+`navigation.css` é carregado por último e define o fundo `#142d22`, largura de 252 px, fontes, alturas dos itens, destaque e rolagem. Seu escopo `#sidebar` prevalece sobre as regras antigas de cada módulo. O recuo do conteúdo acompanha a largura do menu em desktop e passa a zero até 760 px.
+
+No celular, todas as telas têm o mesmo botão de abrir, painel com largura de 252 px, botão de fechar, fechamento por Escape ou clique fora e restauração do foco. O conteúdo de fundo fica inativo enquanto o menu está aberto.
+
+O teste de navegador compara estilos, links e posições em todas as páginas; verifica menu e recuo em 1280 e 1000 px; e abertura/fechamento em 390 px. As verificações de sessão, logout, formulários de manejo e equivalência visual com Rebanho continuam passando. As capturas de desktop e celular foram revisadas.

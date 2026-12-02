@@ -158,7 +158,5 @@
   window.AgroBoiUI={$,api,labels,cache,today,money,element,button,message,set,format,animalName,raceName,lookups,cells,start,statusArea,mount};
   window.addEventListener('agroboi:authenticated',e=>document.querySelectorAll('.user-info strong,.user-chip b').forEach(n=>n.textContent=e.detail?.nome||'Administrador'));
   set('currentYear',new Date().getFullYear());set('todayDate',new Date().toLocaleDateString('pt-BR'));
-  const toggle=$('menuToggle'),sidebar=document.querySelector('.sidebar');
-  if(toggle)toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-  $('menuClose')?.addEventListener('click',()=>{sidebar.classList.remove('open');toggle?.setAttribute('aria-expanded','false');toggle?.focus();});
+
 })();

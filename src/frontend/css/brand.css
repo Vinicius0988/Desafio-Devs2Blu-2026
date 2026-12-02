@@ -1,0 +1,24 @@
+/* Identidade da marca compartilhada entre login e todas as telas. */
+.brand .brand-text,
+.mobile-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+.brand .brand-title,
+.mobile-brand .brand-title {
+  font: 800 20px/1.2 "Manrope", sans-serif;
+  letter-spacing: -.7px;
+}
+.brand .brand-subtitle,
+.mobile-brand .brand-subtitle {
+  display: block;
+  margin: 0;
+  color: #a9c0b3;
+  font: 400 11px/1.3 "DM Sans", Arial, sans-serif;
+  letter-spacing: 0;
+}
+.mobile-brand .brand-subtitle { color: var(--muted, #778078); }
+.brand .brand-mark,
+.mobile-brand .brand-mark { flex-shrink: 0; }
