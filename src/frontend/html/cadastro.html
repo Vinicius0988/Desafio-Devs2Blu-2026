@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-session="checking">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgroBoi | Cadastro de bovinos</title>
-  <link rel="stylesheet" href="../css/animais.css">
-  <script src="../js/animais.js" defer></script>
+  <link rel="stylesheet" href="../css/cadastro.css">
+  <link rel="stylesheet" href="../css/session.css">
+  <link rel="stylesheet" href="../css/integracao.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/domain.js" defer></script>
+  <script src="../js/cadastro.js" defer></script>
 </head>
-<body>
+<body data-page="cadastro">
   <div class="app">
     <aside class="sidebar">
       <a class="brand" href="animais.html"><span class="brand-mark">A</span><span>AgroBoi<small>Gestão rural</small></span></a>
@@ -21,6 +28,10 @@
         <a href="reproducao.html">♡ <span>Reprodução</span></a>
         <a href="financeiro.html">▤ <span>Financeiro</span></a>
         <a href="relatorios.html">▥ <span>Relatórios</span></a>
+
+        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
+        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
+        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
       </nav>
       <div class="sidebar-bottom"><span class="avatar">AB</span><span><b>AgroBoi</b><small>Sistema de gestão</small></span></div>
     </aside>
@@ -42,8 +53,8 @@
         <div class="panel-heading"><div><h2>Animais cadastrados</h2><p>Consulte ou atualize as informações do rebanho.</p></div><span class="record-count" id="recordCount">0 registros</span></div>
         <div class="toolbar">
           <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por brinco, nome ou raça..."></label>
-          <select id="sexFilter" aria-label="Filtrar por sexo"><option value="">Todos os sexos</option><option value="Fêmea">Fêmeas</option><option value="Macho">Machos</option></select>
-          <select id="statusFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="Ativo">Ativos</option><option value="Vendido">Vendidos</option><option value="Óbito">Óbito</option></select>
+          <select id="sexFilter" aria-label="Filtrar por sexo"><option value="">Todos os sexos</option><option value="FEMEA">Fêmeas</option><option value="MACHO">Machos</option></select>
+          <select id="statusFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="NA_FAZENDA">Ativos</option><option value="VENDIDO">Vendidos</option><option value="MORTO">Óbito</option></select>
         </div>
         <div class="table-wrap">
           <table>
@@ -53,7 +64,7 @@
           <div class="empty-state" id="emptyState"><span>♧</span><h3>Nenhum animal encontrado</h3><p>Adicione o primeiro bovino ou ajuste os filtros da busca.</p><button class="button primary" id="emptyNewBtn">Cadastrar animal</button></div>
         </div>
       </section>
-      <p class="footer-note">Os dados desta versão são armazenados localmente neste navegador.</p>
+
     </main>
   </div>
 
@@ -61,20 +72,10 @@
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-heading"><div><span class="eyebrow">DADOS DO REBANHO</span><h2 id="modalTitle">Novo animal</h2><p>Preencha as informações para registrar o bovino.</p></div><button class="icon-button" id="closeModalBtn" aria-label="Fechar">×</button></div>
       <form id="animalForm">
-        <input type="hidden" id="animalId">
-        <div class="form-grid">
-          <label>Brinco / identificação *<input id="tag" required maxlength="30" placeholder="Ex.:  bov-001"></label>
-          <label>Nome do animal<input id="animalName" maxlength="60" placeholder="Ex.: Estrela"></label>
-          <label>Raça *<input id="breed" required maxlength="50" placeholder="Ex.: Nelore"></label>
-          <label>Sexo *<select id="sex" required><option value="">Selecione</option><option>Fêmea</option><option>Macho</option></select></label>
-          <label>Data de nascimento<input id="birthDate" type="date"></label>
-          <label>Peso atual (kg)<input id="weight" type="number" min="0" max="2000" step="0.1" placeholder="Ex.: 320"></label>
-          <label>Finalidade<select id="purpose"><option value="">Não informado</option><option>Cria</option><option>Recria</option><option>Engorda</option><option>Leite</option><option>Reprodução</option></select></label>
-          <label>Situação<select id="status"><option>Ativo</option><option>Vendido</option><option>Óbito</option></select></label>
-          <label class="full">Observações<textarea id="notes" rows="3" maxlength="500" placeholder="Informações adicionais sobre o animal..."></textarea></label>
-        </div>
-        <div class="form-error" id="formError" role="alert"></div>
-        <div class="modal-actions"><button type="button" class="button secondary" id="cancelBtn">Cancelar</button><button type="submit" class="button primary">Salvar animal</button></div>
+        <div class="form-grid api-fields"></div>
+        <div class="api-sale-items" hidden></div>
+        <p class="api-form-feedback" role="status" aria-live="polite"></p>
+        <div class="form-actions api-form-actions"><button type="button" class="secondary-button secondary-btn secondary" data-cancel>Cancelar</button><button type="submit" class="primary-button primary-btn primary">Salvar registro</button></div>
       </form>
     </section>
   </div>

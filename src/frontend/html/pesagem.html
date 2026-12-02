@@ -1,14 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-session="checking">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pesagem | AgroBoi</title>
   <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/pesagem.css">
+  <link rel="stylesheet" href="../css/session.css">
+  <link rel="stylesheet" href="../css/integracao.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/domain.js" defer></script>
   <script src="../js/pesagem.js" defer></script>
 </head>
-<body>
+<body data-page="pesagem">
   <div class="app-layout">
     <aside class="sidebar" id="sidebar">
       <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
@@ -22,6 +29,10 @@
         <a href="reproducao.html">♡ <span>Reprodução</span></a>
         <a href="financeiro.html">＄ <span>Financeiro</span></a>
         <a href="relatorios.html">▤ <span>Relatórios</span></a>
+
+        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
+        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
+        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
       </nav>
       <div class="sidebar-footer"><span class="avatar">CA</span><div><strong>Administrador</strong><small>AgroBoi</small></div></div>
     </aside>
@@ -65,15 +76,10 @@
     <section class="weight-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="weight-modal-heading"><div><span class="eyebrow">CONTROLE DE PESO</span><h2 id="modalTitle">Nova pesagem</h2></div><button class="weight-close" id="closeForm" aria-label="Fechar">×</button></div>
       <form id="weightForm">
-        <input type="hidden" id="weightId">
-        <label>Identificação do animal<input id="animalId" required maxlength="25" placeholder="Ex.: 025"></label>
-        <div class="weight-form-grid">
-          <label>Data da pesagem<input id="weightDate" type="date" required></label>
-          <label>Peso (kg)<input id="weightValue" type="number" min="0.1" step="0.1" required placeholder="Ex.: 480"></label>
-        </div>
-        <label>Observações<textarea id="weightNotes" rows="3" maxlength="300" placeholder="Condições ou observações da pesagem (opcional)"></textarea></label>
-        <div class="weight-form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancelar</button><button type="submit" class="primary-btn">Salvar pesagem</button></div>
-        <p class="weight-feedback" id="formFeedback" role="alert"></p>
+        <div class="form-grid api-fields"></div>
+        <div class="api-sale-items" hidden></div>
+        <p class="api-form-feedback" role="status" aria-live="polite"></p>
+        <div class="form-actions api-form-actions"><button type="button" class="secondary-button secondary-btn secondary" data-cancel>Cancelar</button><button type="submit" class="primary-button primary-btn primary">Salvar registro</button></div>
       </form>
     </section>
   </div>
