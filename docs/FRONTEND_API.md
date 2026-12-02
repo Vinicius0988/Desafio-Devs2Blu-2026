@@ -169,3 +169,5 @@ Saúde, Alimentação e Pesagem compartilham `animais.css` com Rebanho: fontes, 
 `manejo.css` complementa somente as janelas de cadastro, a quebra dos filtros quando falta espaço e o fechamento do menu móvel. As páginas não carregam mais os antigos estilos específicos `saude.css`, `alimentacao.css` e `pesagem.css`, que definiam medidas diferentes. Os IDs usados pelos adaptadores e os contratos da API foram preservados.
 
 O teste de navegador compara os estilos efetivos de 19 componentes com a tela Rebanho, verifica que o botão de fechar não aparece no desktop e abre/fecha os formulários em desktop e celular. Foram revisadas capturas das três telas. Depois de atualizar os arquivos, use Ctrl+F5 se o navegador ainda apresentar uma versão anterior.
+
+A marca usa `brand.css` em todas as páginas, incluindo as versões desktop e móvel do login: nome AgroBoi e subtítulo Gestão rural aparecem juntos, com tipografia compartilhada.
