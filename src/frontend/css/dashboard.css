@@ -738,3 +738,23 @@ td strong {
     font-size: 8px;
   }
 }
+/* The mobile drawer must remain above the session bar. */
+.menu-close { display: none; }
+@media (max-width: 760px) {
+  .sidebar.open { z-index: 60; }
+  .menu-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #8fa797;
+    border-radius: 7px;
+    background: var(--green-950);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}

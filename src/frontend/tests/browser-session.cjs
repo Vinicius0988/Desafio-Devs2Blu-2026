@@ -51,6 +51,33 @@ const server = http.createServer((req,res)=>{
   for(const name of ['animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro','fazenda','racas','movimentacoes','relatorios']){
    await page.goto(origin+'/html/'+name+'.html');await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
    assert(await page.locator('.session-bar').isVisible());
+   if(['saude','alimentacao','pesagem'].includes(name)){
+    // Regression: menu links must occupy separate rows, rather than flow as inline text.
+    const boxes=await page.locator('.sidebar nav a').evaluateAll(links=>links.map(link=>{const b=link.getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,height:b.height};}));
+    assert.equal(boxes.length,11);
+    boxes.forEach((box,index)=>{
+      assert(box.height>=40,name+': item do menu sem altura de botão');
+      if(index){assert(box.top>=boxes[index-1].bottom,name+': itens do menu se sobrepõem');assert(Math.abs(box.left-boxes[0].left)<1,name+': itens desalinhados');}
+    });
+    assert.equal(await page.locator('.sidebar nav [aria-current="page"]').getAttribute('href'),name+'.html');
+    if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-desktop.png'),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(()=>document.querySelector('.sidebar').getBoundingClientRect().right<=1);
+    await page.locator('#menuToggle').click();
+    await page.waitForFunction(()=>Math.abs(document.querySelector('.sidebar').getBoundingClientRect().left)<1);
+    assert.equal(await page.locator('#menuToggle').getAttribute('aria-expanded'),'true');
+    if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-mobile.png'),fullPage:true});
+    assert(await page.locator('#menuClose').isVisible());
+    await page.locator('#menuClose').click();
+    await page.waitForFunction(()=>document.querySelector('.sidebar').getBoundingClientRect().right<=1);
+    assert.equal(await page.locator('#menuToggle').getAttribute('aria-expanded'),'false');
+    await page.locator('#menuToggle').click();
+    await Promise.all([page.waitForEvent('load'),page.locator('.sidebar nav [aria-current="page"]').click()]);
+    await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
+    await page.waitForFunction(()=>document.querySelector('.sidebar').getBoundingClientRect().right<=1);
+    await page.setViewportSize({width:1280,height:720});
+   }
+
   }
   await page.locator('.session-bar button').click();await page.waitForURL('**/login.html');
   assert.equal(await page.evaluate(()=>localStorage.getItem('agroboi_auth_v1')),null);

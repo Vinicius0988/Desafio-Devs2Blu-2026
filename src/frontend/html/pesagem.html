@@ -16,30 +16,58 @@
   <script src="../js/pesagem.js" defer></script>
 </head>
 <body data-page="pesagem">
-  <div class="app-layout">
+  <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
-      <nav class="side-nav">
-        <span class="nav-label">MENU PRINCIPAL</span>
-        <a href="dashboard.html">▦ <span>Dashboard</span></a>
-        <a href="animais.html">♧ <span>Rebanho</span></a>
-        <a href="saude.html">✚ <span>Saúde e vacinação</span></a>
-        <a href="alimentacao.html">◉ <span>Alimentação</span></a>
-        <a class="active" href="pesagem.html">⚖ <span>Pesagem</span></a>
-        <a href="reproducao.html">♡ <span>Reprodução</span></a>
-        <a href="financeiro.html">＄ <span>Financeiro</span></a>
-        <a href="relatorios.html">▤ <span>Relatórios</span></a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">A</span>
+        <span>AgroBoi</span>
+      </a>
+
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="navigation" aria-label="Menu principal">
+        <a class="nav-link" href="dashboard.html">
+          <span class="nav-icon">▦</span><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="animais.html">
+          <span class="nav-icon">♧</span><span>Rebanho</span>
+        </a>
+        <a class="nav-link" href="saude.html">
+          <span class="nav-icon">✚</span><span>Saúde e vacinação</span>
+        </a>
+        <a class="nav-link" href="alimentacao.html">
+          <span class="nav-icon">⌁</span><span>Alimentação</span>
+        </a>
+        <a class="nav-link active" href="pesagem.html" aria-current="page">
+          <span class="nav-icon">⚖</span><span>Pesagem</span>
+        </a>
+        <a class="nav-link" href="reproducao.html">
+          <span class="nav-icon">♡</span><span>Reprodução</span>
+        </a>
+        <a class="nav-link" href="financeiro.html">
+          <span class="nav-icon">＄</span><span>Financeiro</span>
+        </a>
+        <a class="nav-link" href="relatorios.html">
+          <span class="nav-icon">▤</span><span>Relatórios</span>
+        </a>
 
         <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
         <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
         <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
       </nav>
-      <div class="sidebar-footer"><span class="avatar">CA</span><div><strong>Administrador</strong><small>AgroBoi</small></div></div>
+
+      <div class="sidebar-bottom">
+        <div class="farm-card">
+          <span class="farm-icon">⌂</span>
+          <div><strong>Minha propriedade</strong><small>Gestão da fazenda</small></div>
+        </div>
+        <a class="logout-link" href="login.html"><span>↪</span> Sair da conta</a>
+      </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <div><span class="eyebrow">DESENVOLVIMENTO DO REBANHO</span><h1>Pesagem</h1></div>
         <div class="topbar-date" id="todayDate"></div>
       </header>

@@ -153,3 +153,10 @@ node src/frontend/tests/browser-conciliacao.cjs
 ```
 
 Encerre o backend temporário ao terminar. Não execute esse teste contra o banco da fazenda. A verificação com H2 não substitui a homologação final do navegador com MariaDB, reinicialização do backend e outros navegadores. O banco real não foi alterado nesta conciliação.
+
+
+## Correção dos menus de manejo
+
+Saúde, alimentação e pesagens carregavam `dashboard.css`, mas seus menus usavam classes diferentes (`side-nav`, `nav-label` e links sem `nav-link`). A estrutura foi alinhada ao Dashboard, incluindo marca, item ativo e rodapé. No celular, o menu aberto fica acima da barra de sessão e possui botão de fechar.
+
+O teste `browser-session.cjs` passou a conferir altura e alinhamento de cada link, destaque da página atual, abertura/fechamento e navegação em 390 px. A verificação de alinhamento reproduziu o erro antes da correção e passou nas três telas após o ajuste. Os testes usam API simulada e não alteram o banco.
