@@ -1,0 +1,38 @@
+/* Rebanho, Saúde, Alimentação e Pesagem compartilham animais.css.
+   Este arquivo contém apenas o comportamento das janelas e do menu móvel. */
+.menu-close { display: none; }
+.list-tools { flex-wrap: wrap; }
+.manejo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #10251dcc;
+}
+.manejo-modal {
+  width: min(650px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .sidebar.open { z-index: 60; }
+  .menu-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #8fa797;
+    border-radius: 7px;
+    background: var(--green-950);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}

@@ -48,10 +48,26 @@ const server = http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
   assert(meCalls>=2);
   assert(await page.evaluate(()=>!!localStorage.getItem('agroboi_auth_v1')));
+  let rebanhoStyle;
+  async function componentStyles(){return page.evaluate(()=>{
+    const selectors=['.sidebar','.brand','.nav-link.active','.topbar','.breadcrumb','.today','.user-info strong','.page-content','.page-heading h1','.page-heading p','.summary-grid','.summary-card','.summary-card strong','.page-heading .primary-button','.list-panel','.list-heading h2','.list-tools input','.table-scroll','th'];
+    const properties=['fontFamily','fontSize','fontWeight','color','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft','borderRadius','borderColor','gap'];
+    return Object.fromEntries(selectors.map(selector=>{const node=document.querySelector(selector);if(!node)throw new Error('Componente ausente: '+selector);const style=getComputedStyle(node);return [selector,Object.fromEntries(properties.map(key=>[key,style[key]]))];}));
+  });}
   for(const name of ['animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro','fazenda','racas','movimentacoes','relatorios']){
    await page.goto(origin+'/html/'+name+'.html');await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
    assert(await page.locator('.session-bar').isVisible());
+   if(name==='animais')rebanhoStyle=await componentStyles();
    if(['saude','alimentacao','pesagem'].includes(name)){
+    assert.deepEqual(await componentStyles(),rebanhoStyle,name+': estilos diferentes de Rebanho');
+    assert.equal(await page.locator('#menuClose').isVisible(),false,name+': fechar menu apareceu no desktop');
+    await page.locator('#openForm').click();
+    const modal=page.locator('.manejo-modal-backdrop');await modal.waitFor({state:'visible'});
+    assert(await modal.locator('form [name="animalId"]').isVisible());
+    assert(await modal.locator('button[type="submit"]').isVisible());
+    if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-form.png'),fullPage:true});
+    await modal.locator('[data-cancel]').click();await modal.waitFor({state:'hidden'});
+
     // Regression: menu links must occupy separate rows, rather than flow as inline text.
     const boxes=await page.locator('.sidebar nav a').evaluateAll(links=>links.map(link=>{const b=link.getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,height:b.height};}));
     assert.equal(boxes.length,11);
@@ -75,6 +91,12 @@ const server = http.createServer((req,res)=>{
     await Promise.all([page.waitForEvent('load'),page.locator('.sidebar nav [aria-current="page"]').click()]);
     await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
     await page.waitForFunction(()=>document.querySelector('.sidebar').getBoundingClientRect().right<=1);
+    await page.locator('#openForm').click();
+    await modal.waitFor({state:'visible'});
+    await modal.locator('button[type="submit"]').scrollIntoViewIfNeeded();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+': rolagem horizontal no celular');
+    if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-form-mobile.png'),fullPage:true});
+    await modal.locator('[data-cancel]').click();
     await page.setViewportSize({width:1280,height:720});
    }
 

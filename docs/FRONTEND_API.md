@@ -160,3 +160,12 @@ Encerre o backend temporário ao terminar. Não execute esse teste contra o banc
 Saúde, alimentação e pesagens carregavam `dashboard.css`, mas seus menus usavam classes diferentes (`side-nav`, `nav-label` e links sem `nav-link`). A estrutura foi alinhada ao Dashboard, incluindo marca, item ativo e rodapé. No celular, o menu aberto fica acima da barra de sessão e possui botão de fechar.
 
 O teste `browser-session.cjs` passou a conferir altura e alinhamento de cada link, destaque da página atual, abertura/fechamento e navegação em 390 px. A verificação de alinhamento reproduziu o erro antes da correção e passou nas três telas após o ajuste. Os testes usam API simulada e não alteram o banco.
+
+
+## Padrão visual das telas de manejo
+
+Saúde, Alimentação e Pesagem compartilham `animais.css` com Rebanho: fontes, menu, cabeçalho com navegação e usuário, margens do conteúdo, título, cartões, botões, filtros e tabelas usam os mesmos componentes. As três páginas também carregam as mesmas fontes DM Sans e Manrope.
+
+`manejo.css` complementa somente as janelas de cadastro, a quebra dos filtros quando falta espaço e o fechamento do menu móvel. As páginas não carregam mais os antigos estilos específicos `saude.css`, `alimentacao.css` e `pesagem.css`, que definiam medidas diferentes. Os IDs usados pelos adaptadores e os contratos da API foram preservados.
+
+O teste de navegador compara os estilos efetivos de 19 componentes com a tela Rebanho, verifica que o botão de fechar não aparece no desktop e abre/fecha os formulários em desktop e celular. Foram revisadas capturas das três telas. Depois de atualizar os arquivos, use Ctrl+F5 se o navegador ainda apresentar uma versão anterior.

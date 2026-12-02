@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alimentação | AgroBoi</title>
-  <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="../css/alimentacao.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/animais.css">
+  <link rel="stylesheet" href="../css/manejo.css">
   <link rel="stylesheet" href="../css/session.css">
   <link rel="stylesheet" href="../css/integracao.css">
   <script src="../js/config.js" defer></script>
@@ -68,40 +73,47 @@
     <main class="main-content">
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-        <div><span class="eyebrow">MANEJO DO REBANHO</span><h1>Alimentação</h1></div>
-        <div class="topbar-date" id="todayDate"></div>
-      </header>
-
-      <section class="feed-summary">
-        <article class="feed-stat"><span class="feed-icon">◉</span><div><small>Registros de alimentação</small><strong id="totalEntries">0</strong><span>Histórico cadastrado</span></div></article>
-        <article class="feed-stat"><span class="feed-icon amber">▤</span><div><small>Quantidades por unidade</small><strong id="totalQuantity">0 kg</strong><span>Unidades contabilizadas separadamente</span></div></article>
-        <article class="feed-stat"><span class="feed-icon blue">＄</span><div><small>Registros gerais</small><strong id="totalCost">R$ 0,00</strong><span>Sem vínculo com um animal</span></div></article>
-      </section>
-
-      <section class="feed-panel">
-        <div class="feed-heading">
-          <div><span class="eyebrow">CONTROLE DE CONSUMO</span><h2>Registros de alimentação</h2><p>Acompanhe alimentos e quantidades. Registre os custos no Financeiro.</p></div>
-          <button class="primary-btn" id="openForm">＋ Registrar alimentação</button>
+        <div class="breadcrumb"><a href="dashboard.html">Visão geral</a><span>/</span><strong>Alimentação</strong></div>
+        <div class="user-area">
+          <div class="today" id="todayDate"></div>
+          <div class="avatar">P</div>
+          <div class="user-info"><strong>Produtor</strong><small>Administrador</small></div>
         </div>
-        <div class="feed-toolbar">
+      </header>
+      <section class="page-content">
+        <div class="page-heading">
+          <div><span class="eyebrow">MANEJO DO REBANHO</span><h1>Alimentação</h1><p>Registre alimentos e acompanhe as quantidades fornecidas ao rebanho.</p></div>
+          <button class="primary-button" id="openForm">＋ Registrar alimentação</button>
+        </div>
+        <section class="summary-grid">
+          <article class="summary-card"><span>Registros de alimentação</span><strong id="totalEntries">0</strong><small>Histórico cadastrado</small></article>
+          <article class="summary-card"><span>Quantidades por unidade</span><strong id="totalQuantity">0 kg</strong><small>Unidades contabilizadas separadamente</small></article>
+          <article class="summary-card"><span>Registros gerais</span><strong id="totalCost">R$ 0,00</strong><small>Sem vínculo com um animal</small></article>
+        </section>
+        <section class="panel list-panel">
+          <div class="list-heading">
+            <div><h2>Registros de alimentação</h2><p>Acompanhe alimentos e quantidades. Registre os custos no Financeiro.</p></div>
+            <div class="list-tools">
           <input id="searchFeed" type="search" placeholder="Buscar por animal ou descrição...">
           <select id="categoryFilter" aria-label="Filtrar vínculo"><option value="">Todos os registros</option><option value="geral">Rebanho geral</option><option value="individual">Animal específico</option></select>
-        </div>
-        <div class="feed-table-wrap">
-          <table class="feed-table">
+
+            </div>
+          </div>
+          <div class="table-scroll"><table class="feed-table">
             <thead><tr><th>Animal / lote</th><th>Categoria</th><th>Alimento</th><th>Quantidade</th><th>Data</th><th>Custo</th><th>Ações</th></tr></thead>
             <tbody id="feedTableBody"></tbody>
-          </table>
-          <div class="feed-empty" id="emptyState" hidden>Nenhum registro encontrado.</div>
-        </div>
+          </table></div>
+          <div class="empty-state" id="emptyState" hidden>Nenhum registro encontrado.</div>
+        </section>
+        <p class="table-note"><strong>Gestão do manejo:</strong> registre as quantidades na mesma unidade para facilitar a comparação do consumo. Ajuste a dieta com orientação de profissional habilitado.</p>
+        <footer class="footer">© <span id="currentYear"></span> AgroBoi · Sistema de Gestão de Rebanhos Bovinos</footer>
       </section>
-      <section class="feed-tip"><strong>Gestão do manejo:</strong> registre as quantidades na mesma unidade para facilitar a comparação do consumo. Ajuste a dieta com orientação de profissional habilitado.</section>
     </main>
   </div>
 
-  <div class="feed-modal-backdrop" id="feedModal" hidden>
-    <section class="feed-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="feed-modal-heading"><div><span class="eyebrow">MANEJO ALIMENTAR</span><h2 id="modalTitle">Novo registro</h2></div><button class="feed-close" id="closeForm" aria-label="Fechar">×</button></div>
+  <div class="manejo-modal-backdrop" id="feedModal" hidden>
+    <section class="panel manejo-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="panel-heading"><div><span class="eyebrow">MANEJO ALIMENTAR</span><h2 id="modalTitle">Novo registro</h2></div><button class="close-button" id="closeForm" aria-label="Fechar">×</button></div>
       <form id="feedForm">
         <div class="form-grid api-fields"></div>
         <div class="api-sale-items" hidden></div>
