@@ -1,6 +1,6 @@
 # Lista de tarefas do AgroBoi
 
-Atualizada em 30/11/2026 com base no código local e nos testes manuais confirmados pelo responsável em 26/11/2026. A validação MariaDB desta etapa passou nos 5 testes de integração em banco isolado; veja o [relatório](VALIDACAO_MARIADB.md).
+Atualizada em 02/12/2026 com base no código local e nos testes manuais confirmados pelo responsável em 26/11/2026. A validação MariaDB de 30/11/2026 passou nos 5 testes de integração em banco isolado; veja o [relatório](VALIDACAO_MARIADB.md).
 
 ## Concluído
 
@@ -25,7 +25,7 @@ Atualizada em 30/11/2026 com base no código local e nos testes manuais confirma
 - [x] Conferir dashboard e relatórios com os registros criados.
 - [x] Registrar resultados e eventuais diferenças do esquema/servidor real. A conferência de tabelas e colunas não comprova compatibilidade completa.
 
-Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do Hibernate. A execução incluiu falha parcial de venda e duas tentativas concorrentes. A base do frontend também foi integrada; o próximo passo é a etapa 3.
+Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do Hibernate. A execução incluiu falha parcial de venda e duas tentativas concorrentes. As telas foram integradas e conciliadas com o novo visual em 02/12/2026; a homologação final com MariaDB permanece na etapa 4.
 
 ### 2. Base do frontend — concluída
 
@@ -34,25 +34,27 @@ Os cenários passaram no MariaDB 10.4.32 usando o SQL oficial e validação do H
 - [x] Tratar sessão expirada, logout e respostas 401/403.
 - [x] Exibir erros e carregamento no login e na verificação de sessão; disponibilizar tratamento compartilhado para as próximas telas.
 
-Validado com 17 testes Node, navegador com API simulada e navegador contra Spring/H2, sem inserir token manualmente. Veja [Frontend/API](FRONTEND_API.md). Os formulários de negócio e indicadores permanecem na etapa 3.
+Validado com 17 testes Node, navegador com API simulada e navegador contra Spring/H2, sem inserir token manualmente. Veja [Frontend/API](FRONTEND_API.md). Os formulários de negócio e indicadores também foram integrados na etapa 3.
 
-### 3. Integrar as telas na ordem das dependências
+### 3. Integrar e conciliar as telas — concluída
 
-- [ ] Fazenda e raças.
-- [ ] Animais e seus relacionamentos.
-- [ ] Pesagens, saúde e alimentação.
-- [ ] Reprodução.
-- [ ] Despesas e vendas.
-- [ ] Dashboard e relatórios.
+- [x] Fazenda e raças.
+- [x] Animais e seus relacionamentos.
+- [x] Pesagens, saúde e alimentação.
+- [x] Reprodução.
+- [x] Despesas e vendas.
+- [x] Dashboard e relatórios.
 
-Substituir os dados demonstrativos e o armazenamento local dos cadastros por dados da API. Preservar dados locais anteriores até definir como serão recadastrados. A interface atual usa HTML/CSS/JavaScript; esta lista não pressupõe migração para Angular.
+Menus, cartões, tabelas e janelas da nova main foram preservados; cadastros e indicadores usam a API. Movimentações também foram integradas. Dados locais antigos permanecem preservados, sem migração automática. A interface atual usa HTML/CSS/JavaScript; esta lista não pressupõe migração para Angular.
 
 ### 4. Validar o fluxo completo pelo navegador
 
-- [ ] Testar login, cadastro, manejo e venda pela interface.
-- [ ] Conferir persistência após recarregar a página e reiniciar o backend.
-- [ ] Conferir mensagens para dados inválidos, falta de permissão, token expirado e falha de conexão.
-- [ ] Conferir que a interface respeita exclusões e alterações bloqueadas pelos services.
+- [x] Testar login, cadastro, manejo e venda pela interface contra Spring/H2.
+- [ ] Homologar os novos formulários no navegador com MariaDB e conferir outros navegadores.
+- [x] Conferir persistência após recarregar a página no teste integrado.
+- [ ] Conferir persistência após reiniciar o backend com MariaDB.
+- [x] Conferir mensagens para dados inválidos e falha de conexão com Spring; permissão e expiração com API simulada.
+- [x] Conferir que a interface respeita exclusões e alterações bloqueadas pelos services.
 
 ### 5. Preparar backup e restauração
 

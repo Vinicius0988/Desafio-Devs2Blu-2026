@@ -1,4 +1,4 @@
-# Base do frontend integrada à API
+# Frontend integrado à API
 
 ## Como executar
 
@@ -23,7 +23,24 @@ O CORS do backend deve permitir `http://127.0.0.1:5500` (já incluído no padrã
 - `session.js`: consulta da conta nas páginas protegidas, carregamento, tentativa novamente em falhas de conexão, sessão expirada e saída da conta.
 - Todas as páginas existentes em `html`, exceto login, carregam a verificação de acesso antes de mostrar o conteúdo. O backend continua sendo a autoridade para as permissões.
 
-Login e acesso à própria conta estão integrados. Cadastros de animais, manejo, financeiro e indicadores ainda usam dados locais/demonstrativos ou telas incompletas; sua integração é a próxima etapa. Os dados locais anteriores são preservados, inclusive ao sair da conta.
+As telas usam a API para consultar e salvar dados: fazenda, raças, animais, alimentação, saúde, pesagens, reprodução, despesas, vendas, movimentações, dashboard e relatórios. Os HTMLs e estilos da `main` foram preservados na conciliação de 02/12/2026, incluindo menus laterais, cartões, tabelas e janelas de cadastro.
+
+| Tela | Operações e adaptações |
+|---|---|
+| Minha fazenda e raças | Cadastro único da propriedade e manutenção das raças; seleção pelo nome |
+| Rebanho e cadastro de bovinos | Mesmos registros da API, com raça, mãe e pai; sexo e nascimento bloqueados ao editar; sem exclusão de animais |
+| Alimentação | Animal opcional para registro geral; quantidade/unidade; totais separados por unidade; custos no Financeiro |
+| Saúde | Tipo, aplicação, dose/unidade e próxima aplicação; indicadores calculados com registros reais |
+| Pesagens | Seleção de animal, data e hora, peso e comparação entre registros |
+| Reprodução | Matriz/reprodutor por seleção, referência externa alternativa, resultado e data do desfecho |
+| Financeiro | Despesas editáveis e vendas com vários animais; venda confirmada preservada, sem edição/exclusão |
+| Movimentações | Entradas e saídas conforme as regras do backend, sem alteração/exclusão do histórico |
+| Dashboard | Indicadores da API, distribuição atual do rebanho por situação e últimos cadastros com peso consultado |
+| Relatórios | Cartões e barras do resumo, tabela financeira e os cinco relatórios detalhados com período quando aplicável |
+
+Os dados locais antigos permanecem preservados, sem leitura, alteração ou migração automática. `localStorage`/`sessionStorage` continuam sendo usados apenas para a sessão de autenticação.
+
+O contrato atual não possui finalidade do animal, lote de alimentação, custo dentro da alimentação nem receitas genéricas (por exemplo, leite). Esses campos demonstrativos não são enviados nem simulados como salvos. Peso pertence à tela Pesagens, despesas ao Financeiro e situação do animal muda por venda/movimentação. O gráfico histórico ilustrativo foi substituído pela distribuição atual, pois não existe endpoint de evolução mensal do rebanho.
 
 ## Sessão e erros
 
@@ -35,7 +52,17 @@ A saída remove somente o armazenamento de autenticação. Tokens não são revo
 
 O cliente trata JSON de erro da aplicação, respostas vazias de 401/403, erro interno, resposta inválida e indisponibilidade/timeout. Não há repetição automática de operações de gravação. A recuperação de senha ainda não está implementada.
 
-## Uso nas próximas telas
+## Organização e manutenção das telas
+
+A integração separa os componentes visuais dos comportamentos:
+
+- Os arquivos HTML/CSS mantêm menus, cartões, tabelas e janelas de cada página.
+- `ui.js` implementa seleção de referências, preenchimento, carregamento, mensagens, foco e operações dos formulários.
+- `domain.js` define os campos aceitos pela API, os vínculos com os elementos de cada página, filtros e indicadores.
+- Os scripts de cadastro de cada tela iniciam seu adaptador após autenticar. Dashboard e relatórios possuem scripts próprios.
+- `integracao.css` complementa os estilos existentes para novos campos, sessão e janelas; não substitui os temas das páginas.
+
+`cadastro.html` mantém a janela de cadastro de bovinos e compartilha os dados reais com `animais.html`. Não há dois bancos ou cadastros independentes.
 
 Carregue `config.js` e `api.js` antes dos scripts da tela. Nas páginas protegidas, use também `session.css` e `session.js`, mantendo `data-session="checking"` no elemento HTML.
 
@@ -93,3 +120,36 @@ node src/frontend/tests/browser-live.cjs
 ```
 
 O servidor estático e o navegador criados pelos scripts são encerrados automaticamente. A preparação e o desligamento do backend para `browser-live.cjs` ficam a cargo de quem executa o teste.
+
+
+## Conciliação validada em 02/12/2026
+
+A branch `Vhs0808/concilia-frontend-api` parte da `main` em `2d2c8b8`, incluindo a configuração Docker. Ela substitui a solução visual da antiga branch de integração, sem mesclar seus HTMLs genéricos. Não faça outro merge da antiga branch sobre esta para "completar" a integração: as funcionalidades já foram reaplicadas nos componentes atuais.
+
+Validações executadas:
+
+- 17 testes Node de contrato e cliente HTTP.
+- Teste de sessão no Edge com API simulada, incluindo todas as páginas protegidas.
+- `browser-conciliacao.cjs` contra Spring real com H2 em memória: fazenda, raça, duplicidade, pais/filha, edição e campos imutáveis, cadastro em janela, pesagens, saúde, alimentação (edição/exclusão), reprodução e rejeição de reprodutor duplo, despesa, venda múltipla, saída/retorno, dashboard e cinco relatórios.
+- Recuperação de falha de rede, logout e bloqueio de acesso sem sessão.
+- Revisão visual de desktop e celular, incluindo as janelas de reprodução e venda; verificação automatizada da largura de todas as páginas em 390 px.
+- Conferência de que dados antigos do navegador permanecem intactos e não substituem os registros da API.
+
+O teste de conciliação **grava dados e exclui registros de alimentação**. Use exclusivamente banco descartável. Exemplo de backend temporário, em um terminal separado na pasta `src/backend/AgroBoi`, com JDK 21 ou superior:
+
+```powershell
+./mvnw.cmd -B -ntp '-Dspring-boot.run.useTestClasspath=true' '-Dspring-boot.run.profiles=test' '-Dspring-boot.run.arguments=--server.port=18080 --spring.datasource.url=jdbc:h2:mem:frontend-concilia --spring.datasource.driver-class-name=org.h2.Driver --spring.datasource.username=sa --spring.datasource.password= --spring.jpa.hibernate.ddl-auto=create-drop --agroboi.admin.email=browser@teste.invalid --agroboi.admin.senha=senha-exclusiva-teste --agroboi.cors.origens=http://127.0.0.1:15500' spring-boot:run
+```
+
+A conta e o segredo do perfil `test` são exclusivos desse ambiente descartável. Com a API iniciada, execute na raiz do repositório, após configurar o Playwright conforme acima:
+
+```powershell
+$env:FRONTEND_TEST_DISPOSABLE = 'true'
+$env:FRONTEND_TEST_API = 'http://localhost:18080/api'
+$env:FRONTEND_TEST_PORT = '15500'
+$env:FRONTEND_TEST_EMAIL = 'browser@teste.invalid'
+$env:FRONTEND_TEST_PASSWORD = 'senha-exclusiva-teste'
+node src/frontend/tests/browser-conciliacao.cjs
+```
+
+Encerre o backend temporário ao terminar. Não execute esse teste contra o banco da fazenda. A verificação com H2 não substitui a homologação final do navegador com MariaDB, reinicialização do backend e outros navegadores. O banco real não foi alterado nesta conciliação.

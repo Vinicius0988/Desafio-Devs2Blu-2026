@@ -7,8 +7,8 @@ Backend Java 21 com Spring Boot; frontend HTML/CSS/JavaScript.
 O projeto atende uma única fazenda. O backend usa Java 21 e Spring Boot; o frontend atual usa HTML, CSS e JavaScript, sem Angular.
 
 - `src/backend/AgroBoi`: API, regras de negócio, persistência e testes.
-- `src/frontend`: páginas e scripts da interface, ainda sem integração com a API.
-- [Frontend: login, sessão e comunicação com a API](docs/FRONTEND_API.md).
+- `src/frontend`: páginas HTML/CSS/JavaScript integradas à API, com menus, cartões e formulários do novo frontend.
+- [Frontend: telas, sessão, testes e comunicação com a API](docs/FRONTEND_API.md).
 - [Passo a passo de execução no IntelliJ](docs/EXECUCAO_INTELLIJ.md).
 - [Banco e configuração do esquema](banco/README.md).
 - [Dicionário das 12 tabelas](banco/DICIONARIO_DE_DADOS.md).
@@ -24,7 +24,7 @@ A combinação padrão é `mariadb,dev`. Use `mysql,dev` para desenvolvimento co
 | Variável | Comportamento |
 |---|---|
 | `SPRING_PROFILES_ACTIVE` | Padrão `mariadb,dev` quando não houver perfis explícitos |
-| `DB_URL` | Opcional; endereço local `localhost:3306/agroboi`, com protocolo do banco selecionado |
+| `DB_URL` | Opcional; MariaDB usa `localhost:3307/agroboi` (Docker); MySQL usa `localhost:3306/agroboi`. Para XAMPP/MariaDB em 3306, informe a URL explicitamente |
 | `DB_USER` / `DB_PASSWORD` | Credenciais obrigatórias, sem valores padrão versionados |
 | `JWT_SECRET` | Obrigatório: segredo estável com pelo menos 32 bytes UTF-8 |
 | `JWT_EXPIRACAO_MINUTOS` | Inteiro positivo; padrão `480` |
@@ -45,7 +45,7 @@ No terminal, após configurar as mesmas variáveis no ambiente, execute em `src/
 
 No Linux/macOS, use `./mvnw spring-boot:run`. O projeto não carrega `.env` automaticamente. As configurações do IntelliJ e as variáveis de um terminal são independentes.
 
-Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. O login do frontend já consome a API e envia o token automaticamente; os cadastros e indicadores ainda precisam ser integrados.
+Com o backend iniciado, acesse [Swagger UI](http://localhost:8080/swagger-ui.html), faça login e informe o token em **Authorize**. Sirva o frontend por HTTP em uma origem permitida; abrir por `file://` não permite chamadas à API. O login do frontend já consome a API e envia o token automaticamente; os cadastros e indicadores também consultam e gravam pela API.
 
 ## API REST
 
@@ -89,11 +89,11 @@ Para registros existentes, `DELETE` de animais, movimentações e vendas respond
 
 Backend: entidades, repositories, services com regras, controllers, mapeador de DTOs, tratamento de erros, segurança JWT, administrador inicial, dashboard, relatórios e documentação OpenAPI implementados.
 
-Frontend: cliente HTTP, login real, consulta da conta, token automático, sessão, logout e erros implementados. Animais, saúde e alimentação ainda usam cadastros locais (`localStorage`); demais telas têm dados demonstrativos ou estão incompletas. Consulte o [guia do frontend](docs/FRONTEND_API.md).
+Frontend: cliente HTTP, login real, consulta da conta, token automático, sessão, logout e erros implementados. Fazenda, raças, animais, manejo, despesas, vendas, movimentações, dashboard e relatórios estão integrados. A conciliação de 02/12 preserva o novo visual e substitui os cadastros locais por dados da API. Consulte o [guia do frontend](docs/FRONTEND_API.md).
 
 A lista atualizada está em [Tarefas e pendências](docs/PENDENCIAS.md), com itens concluídos e a ordem de implementação.
 
-Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). A base do frontend está integrada. O próximo passo é integrar as telas, seguido dos testes completos pelo navegador e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
+Os cenários de manejo, reprodução, despesas, movimentações, vendas, rollback e concorrência passaram em banco MariaDB isolado; veja o [relatório e como repetir](docs/VALIDACAO_MARIADB.md). O frontend completo passou pelos testes no navegador contra Spring/H2. Restam homologação das novas telas com MariaDB, persistência após reiniciar o backend e backup/restauração. Estornos e correções históricas dependem do escopo da entrega.
 
 ## Testes
 
