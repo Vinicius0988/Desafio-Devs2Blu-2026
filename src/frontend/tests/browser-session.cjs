@@ -35,7 +35,7 @@ const server = http.createServer((req,res)=>{
    } else {
     assert.equal(req.headers().authorization,'Bearer token-de-teste');meCalls++;
     const status=mode==='unauthorized'?401:mode==='server'?503:200;
-    await route.fulfill({status,headers,contentType:'application/json',body:status===200?JSON.stringify({nome:'Fazendeiro de teste',perfil:role,ativo:true}):''});
+    await route.fulfill({status,headers,contentType:'application/json',body:status===200?JSON.stringify(req.url().endsWith('/auth/me')?{nome:'Fazendeiro de teste',perfil:role,ativo:true}:req.url().endsWith('/fazenda')?null:req.url().includes('/relatorios/')?{total:0,porSituacao:{},receitas:0,despesas:0,saldo:0}:req.url().endsWith('/dashboard')?{totalBovinos:0,vacinacoesPendentes:0,vacinacoesAtrasadas:0,pesagensNoMes:0,nascimentosNoMes:0}:[]):''});
    }
   });
   async function login(password='correta',remember=false){
@@ -48,7 +48,7 @@ const server = http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
   assert(meCalls>=2);
   assert(await page.evaluate(()=>!!localStorage.getItem('agroboi_auth_v1')));
-  for(const name of ['animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro']){
+  for(const name of ['animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro','fazenda','racas','movimentacoes','relatorios']){
    await page.goto(origin+'/html/'+name+'.html');await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
    assert(await page.locator('.session-bar').isVisible());
   }

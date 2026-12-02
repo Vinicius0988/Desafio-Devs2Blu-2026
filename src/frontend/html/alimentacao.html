@@ -6,13 +6,16 @@
   <title>Alimentação | AgroBoi</title>
   <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/alimentacao.css">
+  <link rel="stylesheet" href="../css/session.css">
+  <link rel="stylesheet" href="../css/integracao.css">
   <script src="../js/config.js" defer></script>
   <script src="../js/api.js" defer></script>
-  <link rel="stylesheet" href="../css/session.css">
   <script src="../js/session.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/domain.js" defer></script>
   <script src="../js/alimentacao.js" defer></script>
 </head>
-<body>
+<body data-page="alimentacao">
   <div class="app-layout">
     <aside class="sidebar" id="sidebar">
       <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
@@ -26,6 +29,10 @@
         <a href="reproducao.html">♡ <span>Reprodução</span></a>
         <a href="financeiro.html">＄ <span>Financeiro</span></a>
         <a href="relatorios.html">▤ <span>Relatórios</span></a>
+
+        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
+        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
+        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
       </nav>
       <div class="sidebar-footer"><span class="avatar">CA</span><div><strong>Administrador</strong><small>AgroBoi</small></div></div>
     </aside>
@@ -39,18 +46,18 @@
 
       <section class="feed-summary">
         <article class="feed-stat"><span class="feed-icon">◉</span><div><small>Registros de alimentação</small><strong id="totalEntries">0</strong><span>Histórico cadastrado</span></div></article>
-        <article class="feed-stat"><span class="feed-icon amber">▤</span><div><small>Consumo registrado</small><strong id="totalQuantity">0 kg</strong><span>Quantidade total</span></div></article>
-        <article class="feed-stat"><span class="feed-icon blue">＄</span><div><small>Custo registrado</small><strong id="totalCost">R$ 0,00</strong><span>Soma dos lançamentos</span></div></article>
+        <article class="feed-stat"><span class="feed-icon amber">▤</span><div><small>Quantidades por unidade</small><strong id="totalQuantity">0 kg</strong><span>Unidades contabilizadas separadamente</span></div></article>
+        <article class="feed-stat"><span class="feed-icon blue">＄</span><div><small>Registros gerais</small><strong id="totalCost">R$ 0,00</strong><span>Sem vínculo com um animal</span></div></article>
       </section>
 
       <section class="feed-panel">
         <div class="feed-heading">
-          <div><span class="eyebrow">CONTROLE DE CONSUMO</span><h2>Registros de alimentação</h2><p>Acompanhe rações, suplementos, quantidades e custos.</p></div>
+          <div><span class="eyebrow">CONTROLE DE CONSUMO</span><h2>Registros de alimentação</h2><p>Acompanhe alimentos e quantidades. Registre os custos no Financeiro.</p></div>
           <button class="primary-btn" id="openForm">＋ Registrar alimentação</button>
         </div>
         <div class="feed-toolbar">
-          <input id="searchFeed" type="search" placeholder="Buscar por animal, alimento ou lote...">
-          <select id="categoryFilter" aria-label="Filtrar categoria"><option value="">Todas as categorias</option><option value="Ração">Ração</option><option value="Pastagem">Pastagem</option><option value="Suplemento">Suplemento</option><option value="Outro">Outro</option></select>
+          <input id="searchFeed" type="search" placeholder="Buscar por animal ou descrição...">
+          <select id="categoryFilter" aria-label="Filtrar vínculo"><option value="">Todos os registros</option><option value="geral">Rebanho geral</option><option value="individual">Animal específico</option></select>
         </div>
         <div class="feed-table-wrap">
           <table class="feed-table">
@@ -68,18 +75,10 @@
     <section class="feed-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="feed-modal-heading"><div><span class="eyebrow">MANEJO ALIMENTAR</span><h2 id="modalTitle">Novo registro</h2></div><button class="feed-close" id="closeForm" aria-label="Fechar">×</button></div>
       <form id="feedForm">
-        <input type="hidden" id="entryId">
-        <label>Identificação do animal ou lote<input id="animalOrGroup" required maxlength="35" placeholder="Ex.: Lote 01 ou animal 025"></label>
-        <div class="feed-form-grid">
-          <label>Categoria<select id="category" required><option value="Ração">Ração</option><option value="Pastagem">Pastagem</option><option value="Suplemento">Suplemento</option><option value="Outro">Outro</option></select></label>
-          <label>Alimento / produto<input id="feedName" required maxlength="70" placeholder="Ex.: Ração de engorda"></label>
-          <label>Quantidade (kg)<input id="quantity" type="number" min="0.01" step="0.01" required placeholder="Ex.: 25"></label>
-          <label>Data do fornecimento<input id="feedDate" type="date" required></label>
-          <label>Custo (R$)<input id="cost" type="number" min="0" step="0.01" placeholder="Ex.: 85,00"></label>
-        </div>
-        <label>Observações<textarea id="feedNotes" rows="3" maxlength="300" placeholder="Informações adicionais (opcional)"></textarea></label>
-        <div class="feed-form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancelar</button><button type="submit" class="primary-btn">Salvar registro</button></div>
-        <p class="feed-feedback" id="formFeedback" role="alert"></p>
+        <div class="form-grid api-fields"></div>
+        <div class="api-sale-items" hidden></div>
+        <p class="api-form-feedback" role="status" aria-live="polite"></p>
+        <div class="form-actions api-form-actions"><button type="button" class="secondary-button secondary-btn secondary" data-cancel>Cancelar</button><button type="submit" class="primary-button primary-btn primary">Salvar registro</button></div>
       </form>
     </section>
   </div>

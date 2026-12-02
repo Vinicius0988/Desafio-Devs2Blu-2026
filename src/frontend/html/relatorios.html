@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-session="checking">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgroBoi | Relatórios</title>
   <link rel="stylesheet" href="../css/relatorios.css">
+  <link rel="stylesheet" href="../css/session.css">
+  <link rel="stylesheet" href="../css/integracao.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/ui.js" defer></script>
   <script src="../js/relatorios.js" defer></script>
 </head>
-<body>
+<body data-page="relatorios">
   <aside class="sidebar">
     <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
     <nav>
@@ -18,7 +24,11 @@
       <a href="reproducao.html">⌁ <span>Reprodução</span></a>
       <a href="financeiro.html">＄ <span>Financeiro</span></a>
       <a class="active" href="relatorios.html">▤ <span>Relatórios</span></a>
-    </nav>
+
+        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
+        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
+        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
+      </nav>
     <div class="sidebar-foot">AgroBoi · Controle do rebanho</div>
   </aside>
   <main class="main">
@@ -28,7 +38,7 @@
     </header>
 
     <section class="filters panel">
-      <div><label for="period">Período dos lançamentos financeiros</label><select id="period"><option value="all">Todo o período</option><option value="month">Este mês</option><option value="year">Este ano</option></select></div>
+      <div><label for="period">Período financeiro e reprodutivo</label><select id="period"><option value="all">Todo o período</option><option value="month">Este mês</option><option value="year">Este ano</option></select></div>
       <button class="secondary" id="refresh">↻ Atualizar dados</button>
     </section>
 
@@ -54,15 +64,24 @@
         <div class="panel-head"><div><h2>Visão geral do rebanho</h2><p>Distribuição conforme os cadastros disponíveis.</p></div></div>
         <div class="herd-number"><strong id="herdNumber">0</strong><span>animais registrados</span></div>
         <div class="detail-row"><span>Ativos</span><b id="activeAnimals">0</b></div>
-        <div class="detail-row"><span>Em acompanhamento</span><b id="monitorAnimals">0</b></div>
+        <div class="detail-row"><span>Vendidos</span><b id="monitorAnimals">0</b></div>
         <div class="detail-row"><span>Outros status</span><b id="otherAnimals">0</b></div>
       </article>
     </section>
 
     <section class="panel table-panel">
-      <div class="panel-head"><div><h2>Últimas movimentações financeiras</h2><p>Registros mais recentes encontrados no navegador.</p></div><span class="small-tag" id="financialCount">0 lançamentos</span></div>
+      <div class="panel-head"><div><h2>Últimas movimentações financeiras</h2><p>Vendas e despesas do período consultado.</p></div><span class="small-tag" id="financialCount">0 lançamentos</span></div>
       <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Tipo</th><th>Categoria</th><th>Data</th><th>Valor</th></tr></thead><tbody id="recentEntries"></tbody></table><div class="empty" id="emptyFinance">Ainda não há movimentações financeiras cadastradas.</div></div>
     </section>
-    <p class="notice">Os relatórios utilizam os dados locais disponíveis neste navegador. Para relatórios consolidados entre usuários e dispositivos, será necessária a integração com a API e o banco de dados.</p>
+
+  <section class="panel api-report-details">
+      <h2>Relatórios detalhados</h2>
+      <form id="reportForm" class="api-report-filters">
+        <label>Relatório<select id="reportType"><option value="rebanho">Rebanho</option><option value="vacinacao">Vacinação</option><option value="pesagens">Pesagens</option><option value="reproducao">Reprodução</option><option value="financeiro">Financeiro</option></select></label>
+        <label>De<input id="reportStart" type="date"></label><label>Até<input id="reportEnd" type="date"></label>
+        <button class="primary" type="submit">Consultar</button>
+      </form>
+      <p id="reportFeedback" class="api-feedback" role="status"></p><div id="reportDetails"></div>
+    </section>
   </main>
 </body></html>

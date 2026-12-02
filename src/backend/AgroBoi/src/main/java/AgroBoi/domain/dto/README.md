@@ -1,6 +1,6 @@
 # DTOs do domínio
 
-`request` contém os dados recebidos pela API REST; `response`, os dados devolvidos ao cliente. São records Java, sem anotações JPA. O frontend atual é HTML/CSS/JavaScript e já consome os contratos de login e consulta da própria conta. A integração dos demais recursos está pendente.
+`request` contém os dados recebidos pela API REST; `response`, os dados devolvidos ao cliente. São records Java, sem anotações JPA. O frontend atual é HTML/CSS/JavaScript e consome os contratos de autenticação e dos recursos da fazenda, incluindo manejo, vendas, movimentações, dashboard e relatórios. Os formulários respeitam os IDs, enums e bloqueios definidos pelo backend.
 
 - IDs e datas de criação são retornados, não recebidos para cadastro. Em atualizações, o ID vem pela rota.
 - Relacionamentos usam IDs, incluindo raça, mãe e pai. Os services consultam e validam as referências.

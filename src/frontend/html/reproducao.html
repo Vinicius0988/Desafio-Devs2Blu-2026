@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-session="checking">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgroBoi | Reprodução</title>
   <link rel="stylesheet" href="../css/reproducao.css">
+  <link rel="stylesheet" href="../css/session.css">
+  <link rel="stylesheet" href="../css/integracao.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/domain.js" defer></script>
   <script src="../js/reproducao.js" defer></script>
 </head>
-<body>
+<body data-page="reproducao">
   <aside class="sidebar">
     <div class="brand"><span class="brand-mark">A</span><div><strong>AgroBoi</strong><small>Gestão rural</small></div></div>
     <nav>
@@ -19,7 +26,11 @@
       <a class="active" href="reproducao.html">⌁ <span>Reprodução</span></a>
       <a href="financeiro.html">＄ <span>Financeiro</span></a>
       <a href="relatorios.html">▤ <span>Relatórios</span></a>
-    </nav>
+
+        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
+        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
+        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
+      </nav>
     <div class="sidebar-foot">AgroBoi · Controle do rebanho</div>
   </aside>
 
@@ -43,8 +54,8 @@
       </div>
       <div class="toolbar">
         <input id="search" type="search" placeholder="Buscar por matriz, reprodutor ou identificação...">
-        <select id="statusFilter"><option value="">Todas as situações</option><option>Em acompanhamento</option><option>Gestação confirmada</option><option>Não gestante</option><option>Parto realizado</option></select>
-        <select id="typeFilter"><option value="">Todos os procedimentos</option><option>Cobertura</option><option>Inseminação</option><option>Diagnóstico</option><option>Nascimento</option></select>
+        <select id="statusFilter"><option value="">Todos os resultados</option><option value="PENDENTE">Pendente</option><option value="GESTANTE">Gestante</option><option value="NAO_GESTANTE">Não gestante</option><option value="PARTO">Parto</option><option value="PERDA_GESTACIONAL">Perda gestacional</option></select>
+        <select id="typeFilter"><option value="">Todos os métodos</option><option value="MONTA_NATURAL">Monta natural</option><option value="INSEMINACAO">Inseminação</option></select>
       </div>
       <div class="table-wrap">
         <table>
@@ -54,24 +65,17 @@
         <div class="empty" id="emptyState">Nenhum registro encontrado. Cadastre o primeiro evento reprodutivo.</div>
       </div>
     </section>
-    <p class="notice">Os dados desta versão são armazenados neste navegador. A integração com a API e o banco de dados será realizada posteriormente.</p>
+
   </main>
 
   <div class="modal" id="recordModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head"><div><p class="eyebrow">NOVO EVENTO</p><h2 id="modalTitle">Cadastrar registro</h2></div><button class="close" id="closeForm" aria-label="Fechar">×</button></div>
       <form id="recordForm">
-        <input type="hidden" id="recordId">
-        <div class="form-grid">
-          <label>Matriz / identificação<input id="matrix" required maxlength="60" placeholder="Ex.: #025 Mimosa"></label>
-          <label>Reprodutor<input id="bull" maxlength="60" placeholder="Ex.: #014 Trovão"></label>
-          <label>Tipo de procedimento<select id="type" required><option value="Cobertura">Cobertura</option><option value="Inseminação">Inseminação</option><option value="Diagnóstico">Diagnóstico</option><option value="Nascimento">Nascimento</option></select></label>
-          <label>Data do procedimento<input id="eventDate" type="date" required></label>
-          <label>Previsão de parto<input id="dueDate" type="date"></label>
-          <label>Situação<select id="status" required><option>Em acompanhamento</option><option>Gestação confirmada</option><option>Não gestante</option><option>Parto realizado</option></select></label>
-          <label class="full">Observações<textarea id="notes" rows="3" placeholder="Informações adicionais (opcional)"></textarea></label>
-        </div>
-        <div class="form-actions"><button type="button" class="secondary" id="cancelForm">Cancelar</button><button type="submit" class="primary">Salvar registro</button></div>
+        <div class="form-grid api-fields"></div>
+        <div class="api-sale-items" hidden></div>
+        <p class="api-form-feedback" role="status" aria-live="polite"></p>
+        <div class="form-actions api-form-actions"><button type="button" class="secondary-button secondary-btn secondary" data-cancel>Cancelar</button><button type="submit" class="primary-button primary-btn primary">Salvar registro</button></div>
       </form>
     </div>
   </div>

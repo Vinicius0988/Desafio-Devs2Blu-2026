@@ -15,7 +15,7 @@ O JDK usado para executar a aplicação pode ser diferente do usado pelo própri
 
 ## 2. Preparar o banco
 
-Inicie o MariaDB e confirme endereço, porta, usuário e senha. O exemplo local usa `localhost:3306` e banco `agroboi`. Se apenas MySQL estiver instalado, siga a alternativa MySQL abaixo.
+Inicie o MariaDB e confirme endereço, porta, usuário e senha. O exemplo XAMPP usa `localhost:3306` e banco `agroboi`, com `DB_URL` explícita. A configuração padrão MariaDB da main usa `localhost:3307`, correspondente à porta publicada pelo `compose.yaml`. Escolha o endereço do banco que você realmente iniciou. Se apenas MySQL estiver instalado, siga a alternativa MySQL abaixo.
 
 Para um banco novo de desenvolvimento, execute em seu cliente SQL, com uma conta autorizada:
 
@@ -54,7 +54,7 @@ Referências: [configuração Application](https://www.jetbrains.com/help/idea/r
 | Nome | Valor a informar | Necessidade |
 |---|---|---|
 | `SPRING_PROFILES_ACTIVE` | `mariadb,dev` | Recomendado explicitamente; é a combinação padrão sem perfis ativos |
-| `DB_URL` | `jdbc:mariadb://localhost:3306/agroboi` | Opcional se usar esse endereço local |
+| `DB_URL` | `jdbc:mariadb://localhost:3306/agroboi` | Informe explicitamente para XAMPP; o padrão MariaDB agora é 3307 (Docker) |
 | `DB_USER` | Seu usuário do MariaDB | Obrigatório |
 | `DB_PASSWORD` | A senha desse usuário | Obrigatório; não há senha padrão no repositório |
 | `JWT_SECRET` | Um segredo aleatório estável com no mínimo 32 bytes UTF-8 | Obrigatório |
@@ -123,7 +123,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
 
 Abra `http://127.0.0.1:5500`. O endereço deve coincidir com uma entrada de `CORS_ORIGENS`; `localhost` e `127.0.0.1` são origens distintas. Informe somente protocolo, host e porta, separados por vírgula, sem caminho ou barra final. `*`, padrões com curingas, `null` e `file://` não são aceitos.
 
-O login e a verificação de sessão já consomem a API. Entre pela página de login com sua conta administrativa; o token será enviado automaticamente. Os cadastros e indicadores ainda dependem da integração das próximas telas. Veja o [guia do frontend](FRONTEND_API.md). O Swagger servido pelo próprio backend não depende da origem do servidor estático.
+O login e a verificação de sessão já consomem a API. Entre pela página de login com sua conta administrativa; o token será enviado automaticamente. Os cadastros e indicadores também estão integrados, preservando os componentes do novo frontend. Veja o [guia do frontend](FRONTEND_API.md). O Swagger servido pelo próprio backend não depende da origem do servidor estático.
 
 ## 7. MySQL e produção
 
@@ -187,4 +187,4 @@ A conexão e a estrutura básica do banco foram verificadas por consultas de lei
 - Criação e listagem de raça por `POST /api/racas` e `GET /api/racas`.
 - Sucesso no teste solicitado de cadastro de animal; não foram registrados IDs ou conteúdo das respostas nesta documentação.
 
-Essas confirmações demonstraram autenticação e operações básicas no banco real. Em 30/11/2026, a validação foi complementada por testes de manejo, vendas, rollback e concorrência em banco isolado: [relatório e execução](VALIDACAO_MARIADB.md). A integração das telas com a API continua pendente. Nenhuma senha ou token real é registrado aqui.
+Essas confirmações demonstraram autenticação e operações básicas no banco real. Em 30/11/2026, a validação foi complementada por testes de manejo, vendas, rollback e concorrência em banco isolado: [relatório e execução](VALIDACAO_MARIADB.md). As telas foram conciliadas com o novo visual e testadas contra Spring/H2 em 02/12/2026; falta homologação final pelo navegador com MariaDB. Nenhuma senha ou token real é registrado aqui.

@@ -41,7 +41,7 @@ A aplicação gerencia uma única fazenda. Os services validam os dados antes de
 
 `VendaService.salvar(VendaRequest)` recebe a negociação e todos os itens juntos. `UsuarioService.salvar(UsuarioRequest)` cria o usuário internamente (não exposto pela API) e `atualizar(id, UsuarioRequest)` altera seu cadastro. Os demais métodos de gravação recebem as entidades com referências por ID, que são consultadas e validadas novamente.
 
-Os controllers usam `Mapeador` para converter DTOs de entrada em novos objetos e devolver DTOs de resposta. O hash da senha não é exposto. `GlobalExceptionHandler` converte as exceções previstas em respostas HTTP; o frontend já integra login, token e consulta da conta, enquanto a integração das telas de negócio permanece pendente.
+Os controllers usam `Mapeador` para converter DTOs de entrada em novos objetos e devolver DTOs de resposta. O hash da senha não é exposto. `GlobalExceptionHandler` converte as exceções previstas em respostas HTTP; o frontend já integra login, token e consulta da conta, e as telas de negócio também consomem a API, respeitando os bloqueios de histórico.
 
 Consulte o [README principal](../README.md) para endpoints, autenticação, configuração e formato dos erros.
 

@@ -26,9 +26,16 @@ let prevented=false;
 login.elements.loginForm.handlers.submit({preventDefault(){prevented=true}});
 assert(prevented);
 assert(login.elements.emailError.textContent);
+// The form is now bound through the shared adapter. Verify its payload fields against the Java DTO.
+let mounted;
 const animals=pageContext('animais');
-vm.runInContext(fs.readFileSync('src/frontend/js/animal-contract.js','utf8'),animals.context);
+animals.context.window.AgroBoiUI={start:fn=>fn(),mount:(config,schemas)=>{mounted={config,schemas};}};
+vm.runInContext(fs.readFileSync('src/frontend/js/domain.js','utf8'),animals.context);
 vm.runInContext(fs.readFileSync('src/frontend/js/animais.js','utf8'),animals.context);
-animals.elements.newAnimalButton.handlers.click();
-assert.equal(animals.elements.situacao.value,'NA_FAZENDA');
+assert.equal(mounted.config.form,'animalForm');
+assert.deepEqual(Array.from(mounted.schemas.animais.fields,f=>f.key).concat('situacao').sort(),fields.sort());
+// Creating an animal must retain the initial situation; callers cannot choose a sale/death in the form.
+assert.equal(contract.request(input).situacao,'NA_FAZENDA');
+assert(!mounted.schemas.animais.fields.some(f=>f.key==='situacao'));
+assert(mounted.schemas.animais.noDelete);
 console.log('OK: contrato AnimalRequest, validacoes, inicializacao das paginas e submit do login.');
