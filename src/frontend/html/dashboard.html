@@ -1,105 +1,131 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-session="checking">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Painel de gestão do rebanho AgroBoi.">
-  <title>Dashboard | AgroBoi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="../css/session.css">
-  <link rel="stylesheet" href="../css/integracao.css">
-  <script src="../js/config.js" defer></script>
-  <script src="../js/api.js" defer></script>
-  <script src="../js/navigation.js" defer></script>
-  <script src="../js/session.js" defer></script>
-  <script src="../js/ui.js" defer></script>
-  <script src="../js/dashboard.js" defer></script>
-  <link rel="stylesheet" href="../css/brand.css">
-  <link rel="stylesheet" href="../css/navigation.css">
-</head>
-<body data-page="dashboard">
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
-
-    <main class="main-content app-main">
-      <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-        <div class="breadcrumb">Visão geral <span>/</span> <strong>Dashboard</strong></div>
-        <div class="user-area">
-          <div class="today" id="todayDate"></div>
-          <div class="avatar" aria-hidden="true">P</div>
-          <div class="user-info"><strong>Produtor</strong><small>Administrador</small></div>
-        </div>
-      </header>
-
-      <section class="page-content">
-        <div class="page-heading">
-          <div>
-            <span class="eyebrow">PAINEL DE CONTROLE</span>
-            <h1>Visão geral</h1>
-            <p>Acompanhe os principais indicadores da sua propriedade.</p>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel de gestão do rebanho AgroBoi.">
+    <title>Dashboard | AgroBoi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/session.css">
+    <link rel="stylesheet" href="../css/integracao.css">
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/session.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+    <link rel="stylesheet" href="../css/brand.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
+      <main class="main-content app-main">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Visão geral</a>
+            <span>/</span>
+            <strong>Dashboard</strong>
           </div>
-          <a class="primary-button" href="animais.html">＋ Cadastrar animal</a>
-        </div>
-
-        <section class="stats-grid" aria-label="Indicadores do rebanho">
-          <article class="stat-card">
-            <div class="stat-top"><span>Bovinos na fazenda</span><span class="stat-icon green">♧</span></div>
-            <strong class="stat-value" id="totalBovinos">—</strong>
-            <span class="stat-caption">Situação atual do rebanho</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Vacinações pendentes</span><span class="stat-icon amber">✚</span></div>
-            <strong class="stat-value" id="vacinacoesPendentes">—</strong>
-            <span class="stat-caption">Aplicações nos próximos 30 dias</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Pesagens no mês</span><span class="stat-icon blue">⚖</span></div>
-            <strong class="stat-value" id="pesagensNoMes">—</strong>
-            <span class="stat-caption">Registros realizados</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Nascimentos no mês</span><span class="stat-icon purple">♡</span></div>
-            <strong class="stat-value" id="nascimentosNoMes">—</strong>
-            <span class="stat-caption">Bezerros registrados</span>
-          </article>
-        </section>
-
-        <section class="content-grid">
-          <article class="panel chart-panel">
-            <div class="panel-heading">
-              <div><h2>Distribuição do rebanho</h2><p>Quantidade atual por situação</p></div>
-              <span class="period-tag">Situação atual</span>
+          <div class="user-area">
+            <div class="today" id="todayDate"></div>
+            <div class="avatar" aria-hidden="true">P</div>
+            <div class="user-info">
+              <strong>Produtor</strong>
+              <small>Administrador</small>
             </div>
-            <div class="api-distribution" id="herdDistribution"></div><p class="chart-note">Situação atual dos animais cadastrados.</p>
-          </article>
-
-          <article class="panel alerts-panel">
-            <div class="panel-heading"><div><h2>Alertas e lembretes</h2><p>Itens que precisam de atenção</p></div><span class="alert-count" id="alertCount">—</span></div>
-            <div id="healthAlerts"></div>
-            <a class="panel-link" href="saude.html">Ver todos os alertas <span>→</span></a>
-          </article>
-        </section>
-
-        <section class="panel table-panel">
-          <div class="panel-heading">
-            <div><h2>Animais cadastrados recentemente</h2><p>Cadastros ordenados do maior para o menor ID</p></div>
-            <a class="panel-link" href="animais.html">Ver rebanho completo <span>→</span></a>
           </div>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Identificação</th><th>Nome</th><th>Raça</th><th>Sexo</th><th>Peso</th><th>Situação</th></tr></thead>
-              <tbody id="recentAnimals"></tbody>
-            </table>
+        </header>
+        <section class="page-content">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">CONTROLE DO REBANHO</span>
+              <h1>Visão geral</h1>
+              <p>Acompanhe os principais indicadores da sua propriedade.</p>
+            </div>
+            <a class="primary-button" href="animais.html">＋ Cadastrar animal</a>
           </div>
-
+          <section class="summary-grid summary-grid--four" aria-label="Indicadores do rebanho">
+            <article class="summary-card">
+              <span>Bovinos na fazenda</span>
+              <strong id="totalBovinos">—</strong>
+              <small>Situação atual do rebanho</small>
+            </article>
+            <article class="summary-card">
+              <span>Vacinações pendentes</span>
+              <strong id="vacinacoesPendentes">—</strong>
+              <small>Aplicações nos próximos 30 dias</small>
+            </article>
+            <article class="summary-card">
+              <span>Pesagens no mês</span>
+              <strong id="pesagensNoMes">—</strong>
+              <small>Registros realizados</small>
+            </article>
+            <article class="summary-card">
+              <span>Nascimentos no mês</span>
+              <strong id="nascimentosNoMes">—</strong>
+              <small>Bezerros registrados</small>
+            </article>
+          </section>
+          <section class="content-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Distribuição do rebanho</h2>
+                  <p>Quantidade atual por situação</p>
+                </div>
+                <span class="period-tag">Situação atual</span>
+              </div>
+              <div class="api-distribution" id="herdDistribution"></div>
+              <p class="chart-note">Situação atual dos animais cadastrados.</p>
+            </article>
+            <article class="panel alerts-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Alertas e lembretes</h2>
+                  <p>Itens que precisam de atenção</p>
+                </div>
+                <span class="alert-count" id="alertCount">—</span>
+              </div>
+              <div id="healthAlerts"></div>
+              <a class="panel-link" href="saude.html">Ver todos os alertas <span>→</span></a>
+            </article>
+          </section>
+          <section class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Animais cadastrados recentemente</h2>
+                <p>Cadastros ordenados do maior para o menor ID</p>
+              </div>
+              <a class="panel-link" href="animais.html">Ver rebanho completo <span>→</span></a>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Identificação</th>
+                    <th>Nome</th>
+                    <th>Raça</th>
+                    <th>Sexo</th>
+                    <th>Peso</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAnimals"></tbody>
+              </table>
+            </div>
+          </section>
+          <footer class="footer">
+            ©
+            <span id="currentYear"></span>
+            AgroBoi · Sistema de Gestão de Rebanhos Bovinos
+          </footer>
         </section>
-        <footer class="footer">© <span id="currentYear"></span> AgroBoi · Sistema de Gestão de Rebanhos Bovinos</footer>
-      </section>
-    </main>
-  </div>
-</body>
+      </main>
+    </div>
+  </body>
 </html>

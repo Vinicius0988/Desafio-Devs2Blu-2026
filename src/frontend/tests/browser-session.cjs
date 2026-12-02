@@ -55,13 +55,15 @@ const server = http.createServer((req,res)=>{
     return {styles:Object.fromEntries(selectors.map(selector=>{const css=getComputedStyle(document.querySelector(selector));return [selector,Object.fromEntries(keys.map(key=>[key,css[key]]))];})),links:[...sidebar.querySelectorAll('nav a')].map(a=>{const r=a.getBoundingClientRect();return {href:a.getAttribute('href'),text:a.textContent,top:r.top,left:r.left,width:r.width,height:r.height};})};
   });}
   const sharedSidebar=await sidebarAppearance();
-  let rebanhoStyle;
-  async function componentStyles(){return page.evaluate(()=>{
-    const selectors=['.sidebar','.brand','.nav-link.active','.topbar','.breadcrumb','.today','.user-info strong','.page-content','.page-heading h1','.page-heading p','.summary-grid','.summary-card','.summary-card strong','.page-heading .primary-button','.list-panel','.list-heading h2','.list-tools input','.table-scroll','th'];
+  let rebanhoStyle, sharedPageStyle;
+  const allPages=['dashboard','animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro','fazenda','racas','movimentacoes','relatorios'];
+  async function componentStyles(commonOnly=false){await page.mouse.move(0,0);return page.evaluate(commonOnly=>{
+    let selectors=['.sidebar','.brand','.nav-link.active','.topbar','.breadcrumb','.today','.user-info strong','.page-content','.page-heading h1','.page-heading p','.summary-grid','.summary-card','.summary-card strong','.page-heading .primary-button','.list-panel','.list-heading h2','.list-tools input','.table-scroll','th'];
+    if(commonOnly)selectors=selectors.filter(s=>!['.list-panel','.list-heading h2','.list-tools input'].includes(s));
     const properties=['fontFamily','fontSize','fontWeight','color','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft','borderRadius','borderColor','gap'];
     return Object.fromEntries(selectors.map(selector=>{const node=document.querySelector(selector);if(!node)throw new Error('Componente ausente: '+selector);const style=getComputedStyle(node);return [selector,Object.fromEntries(properties.map(key=>[key,style[key]]))];}));
-  });}
-  for(const name of ['dashboard','animais','saude','alimentacao','pesagem','reproducao','financeiro','cadastro','fazenda','racas','movimentacoes','relatorios']){
+  },commonOnly);}
+  for(const name of allPages){
    await page.goto(origin+'/html/'+name+'.html');await page.waitForFunction(()=>document.documentElement.dataset.session==='ready');
    assert(await page.locator('.session-bar').isVisible());
    assert.deepEqual(await sidebarAppearance(),sharedSidebar,name+': menu diferente do Dashboard');
@@ -72,9 +74,18 @@ const server = http.createServer((req,res)=>{
     assert.deepEqual(geometry,{sidebar:252,content:252},name+': largura ou recuo inconsistente');
    }
    await page.setViewportSize({width:1280,height:720});
+   const appearance=await componentStyles(true);
+   if(!sharedPageStyle)sharedPageStyle=appearance;
+   assert.deepEqual(appearance,sharedPageStyle,name+': componentes fora do padrão compartilhado');
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('link[href^="../css/"]')].map(n=>n.getAttribute('href'))),['../css/app.css','../css/session.css','../css/integracao.css','../css/brand.css','../css/navigation.css']);
+   const layout=await page.evaluate(()=>{const main=document.querySelector('main'),bar=main.querySelector('.session-bar'),top=main.querySelector('.topbar');return {mainLeft:main.getBoundingClientRect().left,barLeft:bar.getBoundingClientRect().left,topLeft:top.getBoundingClientRect().left,barWidth:bar.offsetWidth,mainWidth:main.offsetWidth,headerHeight:top.offsetHeight,titleInContent:!!main.querySelector('.page-content > .page-heading h1')};});
+   assert.equal(layout.mainLeft,layout.barLeft,name+': barra de sessão recuada');assert.equal(layout.mainLeft,layout.topLeft);assert.equal(layout.barWidth,layout.mainWidth);assert.equal(layout.headerHeight,72);assert(layout.titleInContent);
    if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-sidebar-desktop.png'),fullPage:true});
    await page.setViewportSize({width:390,height:844});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+': tela ultrapassa largura do celular');
    await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().right<=1);
+   for(const field of await page.locator('.list-tools input,.list-tools select').all())assert(await field.evaluate(n=>n.getBoundingClientRect().height)>=39,name+': filtro comprimido no celular');
+   if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-content-mobile.png'),fullPage:true});
    await page.locator('#menuToggle').click();
    await page.waitForFunction(()=>Math.abs(document.getElementById('sidebar').getBoundingClientRect().left)<1);
    assert.equal(await page.locator('#sidebar').evaluate(n=>n.getBoundingClientRect().width),252);
@@ -86,7 +97,22 @@ const server = http.createServer((req,res)=>{
    assert.equal(await page.locator('main').evaluate(n=>n.inert),false);
    await page.setViewportSize({width:1280,height:720});
 
+   if(!['dashboard','relatorios','animais','saude','alimentacao','pesagem'].includes(name)){
+    for(const width of [1280,390]){
+     await page.setViewportSize({width,height:844});
+     if(width===390)await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().right<=1);
+     await page.locator(name==='cadastro'?'#newAnimalBtn':'#openForm').click();
+     const modal=page.locator('.app-modal-backdrop');await modal.waitFor({state:'visible'});
+     assert(await modal.locator('[role="dialog"]').isVisible());
+     await modal.locator('button[type="submit"]').scrollIntoViewIfNeeded();
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     if(process.env.FRONTEND_MENU_SCREENSHOTS)await page.screenshot({path:path.join(process.env.FRONTEND_MENU_SCREENSHOTS,name+'-form-'+width+'.png'),fullPage:true});
+     await page.keyboard.press('Escape');await modal.waitFor({state:'hidden'});
+    }
+    await page.setViewportSize({width:1280,height:720});
+   }
    if(name==='animais')rebanhoStyle=await componentStyles();
+   if(!['dashboard','relatorios','animais'].includes(name))assert.deepEqual(await componentStyles(),rebanhoStyle,name+': lista fora do padrão Rebanho');
    if(['saude','alimentacao','pesagem'].includes(name)){
     assert.deepEqual(await componentStyles(),rebanhoStyle,name+': estilos diferentes de Rebanho');
     assert.equal(await page.locator('#menuClose').isVisible(),false,name+': fechar menu apareceu no desktop');

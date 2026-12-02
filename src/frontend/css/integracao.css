@@ -1,4 +1,4 @@
-/* Complementos de integração: preservam os estilos específicos de cada tela. */
+/* Componentes dinâmicos da API, compartilhados pelas telas internas. */
 [hidden] { display: none !important; }
 .api-status { padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .api-feedback, .api-form-feedback { color: #24563d; font-size: 14px; overflow-wrap: anywhere; }
@@ -17,10 +17,9 @@ button:disabled { opacity: .55; cursor: wait; }
 .api-hint { font-size: 13px; color: #52695b; margin: 10px 0; }
 .api-kind { margin-bottom: 16px; }
 .api-report-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
-.api-report-filters label { display: flex; flex-direction: column; gap: 6px; }
+.api-report-filters label { font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 .api-report-details { margin-top: 24px; }
 .api-report-details table { width: 100%; border-collapse: collapse; }
-.api-report-details td, .api-report-details th { padding: 12px; text-align: left; border-bottom: 1px solid #e1e8df; }
 .api-report-details h3 { margin: 18px 0 10px; }
 .api-metrics { display: flex; flex-wrap: wrap; gap: 12px; }
 .api-metric { padding: 14px; background: #f3f7f1; border-radius: 9px; display: flex; flex-direction: column; gap: 8px; }
@@ -28,15 +27,8 @@ button:disabled { opacity: .55; cursor: wait; }
 .api-distribution label { display: flex; justify-content: space-between; gap: 10px; }
 .api-distribution meter { width: 100%; height: 20px; accent-color: #36764d; }
 .sidebar { overflow-y: auto; }
-.api-status ~ .stats { margin-top: 8px; }
 @media(max-width:680px) { .api-fields, .api-sale-row { grid-template-columns: 1fr; } .api-status { padding: 12px; } .api-report-filters { align-items: stretch; flex-direction: column; } }
-@media print { .sidebar, .session-bar, .api-status, .filters, .header-actions button, .api-report-filters { display: none !important; } .main { margin: 0 !important; } }
+@media print { .sidebar, .session-bar, .api-status, .filters, .header-actions button, .api-report-filters { display: none !important; } .main-content { margin: 0 !important; } }
 
-/* Keep dialogs above the session bar and keep the new Cadastro menu usable on phones. */
-.modal.show, .modal-backdrop, .feed-modal-backdrop, .weight-modal-backdrop { z-index: 1000; }
 .session-bar { flex-wrap: wrap; }
 .api-sale-row select { max-width: 100%; }
-@media(max-width:700px) {
-  body[data-page="cadastro"] .sidebar nav { display: flex; overflow-x: auto; }
-  body[data-page="cadastro"] .sidebar nav a { flex-shrink: 0; white-space: nowrap; }
-}

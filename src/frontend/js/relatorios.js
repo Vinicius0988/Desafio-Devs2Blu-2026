@@ -8,7 +8,7 @@
         const section=U.element('section');section.append(U.element('h3',names[key]||format(key)));host.append(section);
         if(Array.isArray(value)){
           if(!value.length){section.append(U.element('p','Nenhum registro no período.'));continue;}
-          const wrap=U.element('div',null,{class:'table-wrap'}),table=U.element('table'),body=U.element('tbody');table.append(U.element('thead'),body);wrap.append(table);section.append(wrap);
+          const wrap=U.element('div',null,{class:'table-scroll'}),table=U.element('table'),body=U.element('tbody');table.append(U.element('thead'),body);wrap.append(table);section.append(wrap);
           U.cells(body,value,[...new Set(value.flatMap(r=>Object.keys(r)))].map(k=>({key:k,label:names[k]||format(k),...(['animalId','matrizId','reprodutorId'].includes(k)?{value:r=>U.animalName(r[k])}:{})})));
         }else details(section,value);
       }else{const card=U.element('article',null,{class:'api-metric'});card.append(U.element('span',names[key]||format(key)),U.element('strong',format(value)));metrics.append(card);}
