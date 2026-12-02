@@ -15,63 +15,19 @@
   <link rel="stylesheet" href="../css/integracao.css">
   <script src="../js/config.js" defer></script>
   <script src="../js/api.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/ui.js" defer></script>
   <script src="../js/domain.js" defer></script>
   <script src="../js/saude.js" defer></script>
   <link rel="stylesheet" href="../css/brand.css">
+  <link rel="stylesheet" href="../css/navigation.css">
 </head>
 <body data-page="saude">
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
-      <a class="brand" href="dashboard.html">
-        <span class="brand-mark">A</span>
-        <span class="brand-text"><span class="brand-title">AgroBoi</span><small class="brand-subtitle">Gestão rural</small></span>
-      </a>
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
 
-      <div class="sidebar-label">MENU PRINCIPAL</div>
-      <nav class="navigation" aria-label="Menu principal">
-        <a class="nav-link" href="dashboard.html">
-          <span class="nav-icon">▦</span><span>Dashboard</span>
-        </a>
-        <a class="nav-link" href="animais.html">
-          <span class="nav-icon">♧</span><span>Rebanho</span>
-        </a>
-        <a class="nav-link active" href="saude.html" aria-current="page">
-          <span class="nav-icon">✚</span><span>Saúde e vacinação</span>
-        </a>
-        <a class="nav-link" href="alimentacao.html">
-          <span class="nav-icon">⌁</span><span>Alimentação</span>
-        </a>
-        <a class="nav-link" href="pesagem.html">
-          <span class="nav-icon">⚖</span><span>Pesagem</span>
-        </a>
-        <a class="nav-link" href="reproducao.html">
-          <span class="nav-icon">♡</span><span>Reprodução</span>
-        </a>
-        <a class="nav-link" href="financeiro.html">
-          <span class="nav-icon">＄</span><span>Financeiro</span>
-        </a>
-        <a class="nav-link" href="relatorios.html">
-          <span class="nav-icon">▤</span><span>Relatórios</span>
-        </a>
-
-        <a class="nav-link" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
-        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
-        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="farm-card">
-          <span class="farm-icon">⌂</span>
-          <div><strong>Minha propriedade</strong><small>Gestão da fazenda</small></div>
-        </div>
-        <a class="logout-link" href="login.html"><span>↪</span> Sair da conta</a>
-      </div>
-    </aside>
-
-    <main class="main-content">
+    <main class="main-content app-main">
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
         <div class="breadcrumb"><a href="dashboard.html">Visão geral</a><span>/</span><strong>Saúde e vacinação</strong></div>

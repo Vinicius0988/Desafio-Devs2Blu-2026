@@ -9,34 +9,20 @@
   <link rel="stylesheet" href="../css/integracao.css">
   <script src="../js/config.js" defer></script>
   <script src="../js/api.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
   <script src="../js/session.js" defer></script>
   <script src="../js/ui.js" defer></script>
   <script src="../js/domain.js" defer></script>
   <script src="../js/fazenda.js" defer></script>
   <link rel="stylesheet" href="../css/brand.css">
+  <link rel="stylesheet" href="../css/navigation.css">
 </head>
 <body data-page="fazenda">
-  <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">A</span><span class="brand-text"><span class="brand-title">AgroBoi</span><small class="brand-subtitle">Gestão rural</small></span></div>
-    <nav>
-      <a href="dashboard.html">▦ <span>Dashboard</span></a>
-      <a href="animais.html">♧ <span>Rebanho</span></a>
-      <a href="saude.html">♡ <span>Saúde e vacinação</span></a>
-      <a href="alimentacao.html">◉ <span>Alimentação</span></a>
-      <a href="pesagem.html">⚖ <span>Pesagem</span></a>
-      <a href="reproducao.html">⌁ <span>Reprodução</span></a>
-      <a href="financeiro.html">＄ <span>Financeiro</span></a>
-      <a href="relatorios.html">▤ <span>Relatórios</span></a>
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal"></aside>
 
-        <a class="nav-link active" href="fazenda.html">⌂ <span>Minha fazenda</span></a>
-        <a class="nav-link" href="racas.html">♧ <span>Raças</span></a>
-        <a class="nav-link" href="movimentacoes.html">⇄ <span>Movimentações</span></a>
-      </nav>
-    <div class="sidebar-foot">AgroBoi · Controle do rebanho</div>
-  </aside>
-
-  <main class="main">
+  <main class="main app-main">
     <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div><p class="eyebrow">GESTÃO DO REBANHO</p><h1>Minha fazenda</h1><p class="sub">Dados da propriedade única e do responsável.</p></div>
       <div class="user-chip"><span class="avatar">P</span><span><b>Produtor</b><small>Administrador</small></span></div>
     </header>
