@@ -1,6 +1,4 @@
-const STORAGE_KEY = "agroboi_animais_v2";
-const initialAnimals = [];
-let animals = loadAnimals();
+let animals = [];
 
 const formPanel = document.getElementById("animalFormPanel");
 const form = document.getElementById("animalForm");
@@ -12,16 +10,24 @@ const feedback = document.getElementById("formFeedback");
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 document.getElementById("todayDate").textContent = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(new Date());
 
-function loadAnimals(){
+async function loadAnimals() {
+  const feedback = document.getElementById("legacyNotice");
+
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : initialAnimals;
-    return Array.isArray(parsed) ? parsed : initialAnimals;
-  } catch {
-    return initialAnimals;
+    feedback.textContent = "Carregando animais...";
+
+    const response = await AgroBoiApi.request("/animais");
+
+    animals = response;
+
+    renderAnimals();
+
+    feedback.textContent = "";
+  } catch (error) {
+    feedback.textContent = error.message;
+    console.error("Erro ao carregar animais:", error);
   }
 }
-function saveAnimals(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(animals)); }
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 }
@@ -129,6 +135,6 @@ menuToggle.addEventListener("click",()=>{
   menuToggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
 });
 
-renderAnimals();
+window.addEventListener("agroboi:authenticated", loadAnimals);
 
 if (localStorage.getItem("agroboi_animais")) document.getElementById("legacyNotice").textContent = "Existem registros da versão anterior preservados no navegador. Revise-os antes de recadastrar com os campos atuais.";

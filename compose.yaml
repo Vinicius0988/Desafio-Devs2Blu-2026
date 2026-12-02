@@ -1,0 +1,28 @@
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: agroboi-mariadb
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: agroboi
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - agroboi_data:/var/lib/mysql
+      - ./banco/agroboi_mariadb.sql:/docker-entrypoint-initdb.d/01-agroboi.sql:ro
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  agroboi_data:
