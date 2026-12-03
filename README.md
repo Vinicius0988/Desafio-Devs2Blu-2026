@@ -9,6 +9,7 @@ O projeto atende uma única fazenda. O backend usa Java 21 e Spring Boot; o fron
 - `src/backend/AgroBoi`: API, regras de negócio, persistência e testes.
 - `src/frontend`: páginas HTML/CSS/JavaScript integradas à API, com menus, cartões e formulários do novo frontend.
 - [Frontend: telas, sessão, testes e comunicação com a API](docs/FRONTEND_API.md).
+- [Passo a passo completo para executar banco, backend e frontend](docs/PASSO_A_PASSO_EXECUCAO.md).
 - [Passo a passo de execução no IntelliJ](docs/EXECUCAO_INTELLIJ.md).
 - [Banco e configuração do esquema](banco/README.md).
 - [Dicionário das 12 tabelas](banco/DICIONARIO_DE_DADOS.md).
