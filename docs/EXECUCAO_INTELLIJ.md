@@ -24,7 +24,7 @@ CREATE DATABASE IF NOT EXISTS agroboi
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Use uma conta com acesso a esse banco. Em desenvolvimento com `update`, ela precisa poder criar/alterar tabelas. A configuração do projeto não cria contas de banco nem inicia o serviço MariaDB.
+Use uma conta com acesso a esse banco. O Flyway precisa de permissão para criar/alterar tabelas e inserir os dados das migrations. A configuração do projeto não cria contas de banco nem inicia o serviço MariaDB.
 
 Se já houver dados em MySQL, selecionar MariaDB não os copia. Não execute scripts de criação ou migração sobre dados existentes sem planejar a alteração. O script manual foi testado em banco isolado no MariaDB 10.4.32; consulte [Banco](../banco/README.md).
 
@@ -32,7 +32,7 @@ Se já houver dados em MySQL, selecionar MariaDB não os copia. Não execute scr
 
 Na verificação de 26/11/2026, o servidor local era MariaDB 10.4.32 do XAMPP, acessível em `127.0.0.1:3306`, com banco `agroboi`, usuário `root` e senha vazia. As 12 tabelas e os nomes de suas colunas correspondiam ao SQL; naquele momento estavam vazias. Esse é o ambiente local verificado, não uma configuração padrão para outros computadores.
 
-No painel do XAMPP, o serviço aparece como **MySQL**, mesmo sendo MariaDB. Inicie esse serviço antes do backend. Não é necessário recriar o banco existente. Para conferir o esquema sem modificá-lo, use `DDL_AUTO=validate`.
+No painel do XAMPP, o serviço aparece como **MySQL**, mesmo sendo MariaDB. Inicie esse serviço antes do backend. Não é necessário recriar o banco existente. Antes de iniciar com Flyway, siga o [procedimento de baseline para banco existente](../src/backend/AgroBoi/MIGRATIONS.md). Hibernate usa `validate`, mas Flyway pode aplicar migrations pendentes.
 
 ## 3. Criar a configuração de execução
 
@@ -63,7 +63,7 @@ Referências: [configuração Application](https://www.jetbrains.com/help/idea/r
 | `CORS_ORIGENS` | `http://localhost:5500,http://127.0.0.1:5500` | Esse é o padrão de desenvolvimento; ajuste à porta real do frontend |
 | `PORT` | `8080` | Opcional |
 | `JWT_EXPIRACAO_MINUTOS` | `480` | Opcional; inteiro positivo |
-| `DDL_AUTO` | `update` | Opcional em `dev`; use `validate` para conferir um esquema já preparado |
+| `DDL_AUTO` | Não utilizado | Flyway aplica migrations; Hibernate usa `validate` |
 
 Preencha os valores no editor de variáveis, sem aspas adicionais. Não coloque credenciais em **Program arguments**, no `pom.xml` ou em arquivos versionados. Mantenha a configuração local e não habilite **Store as project file** com segredos. O `.gitignore` exclui `.idea`, `.run` e arquivos `.env`, mas isso não remove arquivos já rastreados pelo Git.
 
@@ -131,12 +131,12 @@ O login e a verificação de sessão já consomem a API. Entre pela página de l
 |---|---|---|
 | MariaDB local | `mariadb,dev` | Padrão sem configuração explícita |
 | MySQL local | `mysql,dev` | Use `DB_URL=jdbc:mysql://localhost:3306/agroboi` ou omita a URL para usar esse padrão |
-| MariaDB em produção | `mariadb,prod` | Esquema previamente preparado; apenas validação |
-| MySQL em produção | `mysql,prod` | Mesma política de validação |
+| MariaDB em produção | `mariadb,prod` | Flyway aplica migrations; Hibernate valida |
+| MySQL em produção | `mysql,prod` | Mesma política de migrations e validação |
 
 Duplique a configuração no IntelliJ se precisar alternar entre bancos. Selecione **um perfil de banco e um de ambiente**; não combine `mysql` com `mariadb`, nem `dev` com `prod`. Perfis explícitos substituem os padrões: somente `mysql`, por exemplo, não ativa `dev` e usa `validate` da configuração base. Consulte [perfis Spring Boot](https://docs.spring.io/spring-boot/reference/features/profiles.html).
 
-Em `prod`, `CORS_ORIGENS` deve ser informado e `DDL_AUTO` não é usado: o projeto configura `validate`. Informe endereço e credenciais reais por ambiente. Não sobrescreva `spring.jpa.hibernate.ddl-auto` diretamente se quiser manter essa proteção. A aplicação não configura HTTPS, backups, serviço do banco ou migrations automaticamente.
+Em `prod`, `CORS_ORIGENS` deve ser informado e `DDL_AUTO` não é usado: o projeto configura `validate`. Informe endereço e credenciais reais por ambiente. Não sobrescreva `spring.jpa.hibernate.ddl-auto` diretamente se quiser manter essa proteção. A aplicação executa migrations automaticamente. Não configura HTTPS, backups ou serviço do banco. Consulte o [guia de migrations](../src/backend/AgroBoi/MIGRATIONS.md) antes de usar um banco existente ou de uso real.
 
 ## 8. Executar testes no IntelliJ
 

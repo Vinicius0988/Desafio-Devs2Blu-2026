@@ -17,7 +17,7 @@ O projeto atende uma única fazenda. O backend usa Java 21 e Spring Boot; o fron
 
 ## Banco e execução
 
-Requisitos: JDK 21 ou superior, `JAVA_HOME` apontando para o JDK e um servidor MySQL ou MariaDB acessível. O Maven Wrapper está incluído; não é necessário instalar Maven separadamente. A primeira execução precisa baixar as dependências. Não há configuração Docker Compose versionada neste repositório.
+Requisitos: JDK 21 ou superior, `JAVA_HOME` apontando para o JDK e um servidor MySQL ou MariaDB acessível. O Maven Wrapper está incluído; não é necessário instalar Maven separadamente. A primeira execução precisa baixar as dependências. O `compose.yaml` disponibiliza MariaDB na porta 3307.
 
 A combinação padrão é `mariadb,dev`. Use `mysql,dev` para desenvolvimento com MySQL e `mariadb,prod` ou `mysql,prod` para produção. Selecione um banco e um ambiente; não combine os dois bancos ou `dev` com `prod`. Perfis explícitos substituem os padrões.
 
@@ -30,10 +30,10 @@ A combinação padrão é `mariadb,dev`. Use `mysql,dev` para desenvolvimento co
 | `JWT_EXPIRACAO_MINUTOS` | Inteiro positivo; padrão `480` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Provisionamento inicial do fazendeiro; não altera conta existente |
 | `CORS_ORIGENS` | Origens explícitas separadas por vírgula; padrão local `http://localhost:5500,http://127.0.0.1:5500`; obrigatório em `prod` |
-| `DDL_AUTO` | Em `dev`, padrão `update`; em `prod`, não é utilizado, pois o esquema é apenas validado |
+| `DDL_AUTO` | Não é utilizado; Flyway aplica migrations e Hibernate valida o esquema |
 | `PORT` | Porta HTTP; padrão `8080` |
 
-O banco `agroboi` deve existir. Desenvolvimento pode criar/ajustar tabelas; produção exige esquema previamente preparado. A troca de perfil não migra dados entre MySQL e MariaDB. O banco local existente foi conferido. O SQL oficial e os fluxos previstos também foram testados em um banco isolado no MariaDB 10.4.32; isso não certifica outras versões ou MySQL.
+O banco `agroboi` deve existir. Flyway cria as tabelas e carrega dados fictícios de demonstração em bancos novos, tanto em `dev` quanto em `prod`. Para bancos existentes ou sem demonstração, siga o [guia de migrations](src/backend/AgroBoi/MIGRATIONS.md). A troca de perfil não migra dados entre MySQL e MariaDB. O banco local existente foi conferido. O SQL oficial e os fluxos previstos também foram testados em um banco isolado no MariaDB 10.4.32; isso não certifica outras versões ou MySQL.
 
 **Antes de executar pelo IntelliJ**, configure o JDK, Maven Wrapper e as variáveis da aplicação em **Run > Edit Configurations > Environment variables**. Siga o [guia completo do IntelliJ](docs/EXECUCAO_INTELLIJ.md), que inclui exemplo para copiar, configuração de senha vazia, primeiro acesso e correções dos erros de variáveis em Program arguments e de porta concatenada. Em 26/11/2026, o usuário confirmou que a aplicação iniciou após essas correções.
 
