@@ -49,7 +49,7 @@ class ConfiguracaoAmbienteTest {
     @Test void padraoUsaMariaDbEDesenvolvimento() {
         contexto().run(c -> {
             assertEquals("org.mariadb.jdbc.Driver", c.getEnvironment().getProperty("spring.datasource.driver-class-name"));
-            assertEquals("update", c.getEnvironment().getProperty("spring.jpa.hibernate.ddl-auto"));
+            assertEquals("validate", c.getEnvironment().getProperty("spring.jpa.hibernate.ddl-auto"));
         });
     }
 

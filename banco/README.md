@@ -35,9 +35,9 @@ O script deve ser executado uma vez. Ele não atualiza tabelas de uma versão an
 
 O backend oferece perfis de banco `mariadb` (padrão) e `mysql`, combinados com `dev` ou `prod`. Sem perfis explícitos, usa `mariadb,dev`. O script desta pasta é destinado ao MariaDB; não é uma migration automática nem é executado ao iniciar o Spring.
 
-No perfil `dev`, com `DDL_AUTO=update`, o Hibernate gera/ajusta tabelas a partir das entidades. Isso não garante a reprodução de todos os detalhes do script: por exemplo, o `CHECK (id = 1)` é explícito no SQL, enquanto o serviço também impõe a fazenda única. Enums e valores padrão podem ter representações diferentes.
+O backend agora usa Flyway: V1 cria as mesmas 12 tabelas e V2 carrega dados fictícios de demonstração. Hibernate apenas valida o esquema em `dev` e `prod`; `DDL_AUTO` não é utilizado. O SQL desta pasta permanece como referência e alternativa manual. Não o execute antes de iniciar um banco novo com Flyway.
 
-Para usar o esquema manual, execute o script e configure `SPRING_PROFILES_ACTIVE=mariadb,dev` e `DDL_AUTO=validate` (ou `mariadb,prod`, que já usa `validate`). O SQL foi validado pelo Hibernate em um banco isolado no MariaDB 10.4.32; outras versões precisam de verificação própria. Não há ferramenta de migrations configurada.
+Para um banco já existente, inclusive criado por esse script, siga o [guia de migrations e baseline](../src/backend/AgroBoi/MIGRATIONS.md). A carga fictícia exige tabelas vazias; em bancos com cadastros, adote baseline na versão 2 para preservar os dados.
 
 A conexão usa `DB_URL` e credenciais obrigatórias `DB_USER`/`DB_PASSWORD`. Não há senha fixa no repositório. Veja o [passo a passo no IntelliJ](../docs/EXECUCAO_INTELLIJ.md). A troca do driver não transfere dados entre servidores.
 
